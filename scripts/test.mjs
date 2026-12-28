@@ -18,7 +18,11 @@ try{
   await p.goto(url,{waitUntil:'load',timeout:60000})
   await p.evaluate(()=>document.fonts.ready)
   await p.screenshot({path:dir+'/'+name+'.png'})
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  // Mobile layout can widen innerWidth to fit overflowing content.
+  assert(await p.evaluate(target=>document.documentElement.scrollWidth<=target,width),name+' overflow')
+  assert(await p.locator('.wave').evaluateAll(waves=>waves.length===4&&waves.every(wave=>
+   wave.querySelector('em').getBoundingClientRect().width>0 && wave.scrollWidth<=wave.clientWidth+1
+  )),name+' waveforms must remain visible inside each seek control')
   console.log(name,'first screen')
   if(width===1440||width===390){
    const click=async selector=>{await p.locator(selector).click()}
