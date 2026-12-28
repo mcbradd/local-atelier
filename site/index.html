@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt Circuit — Bradd McBrearty · Technical Art &amp; AI</title>
+<meta name="description" content="A science fiction rally in miniature. Watch Bradd McBrearty’s local AI and game art reel, turn the models, relight the materials and hear the original score.">
+<meta property="og:title" content="Salt Circuit — Bradd McBrearty">
+<meta property="og:image" content="https://mcbradd.github.io/local-atelier/media/pilot.webp">
+<meta name="theme-color" content="#f7f6ef">
+<link rel="icon" href="mark.svg"><link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script type="module" src="main.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4 21 12 7 20Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.3"/></symbol>
+<symbol id="close-icon" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4" fill="none" stroke="currentColor" stroke-width="2"/></symbol></defs></svg>
+<a class="skip" href="#work">Skip to work</a>
+<header id="top"><a class="brand" href="#top">Bradd McBrearty <span>Technical art &amp; AI</span></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#lab">Process</a><a href="#about">About</a><a href="mailto:bradd.mcbrearty@gmail.com">Contact <svg><use href="#arrow"/></svg></a></nav></header>
+<main>
+<section class="hero" aria-label="Featured film">
+<img fetchpriority="high" class="hero-image" src="media/pilot.webp" width="1536" height="864" alt="A pilot in a weathered orange pressure helmet looks out across a salt flat.">
+<div class="hero-copy"><h1>Salt<br>Circuit</h1>
+<button class="reel" data-piece="reel"><i><svg><use href="#play"/></svg></i>Watch reel <small>00:19</small></button></div></section>
+<section class="strip" id="work" aria-label="Individual shots">
+<button data-piece="pilot"><span><img src="media/pilot-sm.webp" alt=""><i><svg><use href="#play"/></svg></i></span><b>The navigator</b><small>01</small></button>
+<button data-piece="rover"><span><img src="media/rover-sm.webp" alt=""><i><svg><use href="#play"/></svg></i></span><b>Dust trail</b><small>02</small></button>
+<button data-piece="orbit"><span><img src="media/crab-sm.webp" alt=""><i><svg><use href="#play"/></svg></i></span><b>Survey unit</b><small>03</small></button>
+<button data-piece="salt"><span><img src="media/salt-sm.webp" alt=""><i><svg><use href="#play"/></svg></i></span><b>Relay station</b><small>04</small></button>
+</section>
+<section class="intro split" id="lab">
+<div><h2>Built on one GPU</h2></div>
+<div><p>One strip of orange connects a pilot, a truck and a crab-shaped scout across the salt flats. The same paint comes off in chips when you get close.</p>
+<p>The brief was to build a world for a racing game on one RTX 4090. Turn the scout, relight the surface studies and listen to the separate sounds that make up the race.</p></div></section>
+<section class="stage" aria-labelledby="scout-title">
+<div class="stage-head"><div><h2 id="scout-title">The scout in 3D</h2></div>
+<div class="switch" id="models" aria-label="Reconstruction"><button aria-pressed="true" data-model="pixal">Pixal3D</button><button aria-pressed="false" data-model="survey">TRELLIS.2</button></div></div>
+<div class="model-space" id="model-space">
+<img id="fallback" src="media/pixal.webp" loading="lazy" alt="Render of an orange crab-shaped survey robot with a large camera eye">
+<div id="viewer"></div><button id="launch">Inspect in 3D <svg><use href="#arrow"/></svg></button>
+</div>
+<div class="stage-foot"><div><b id="count">41,998 triangles</b> <span id="status" role="status"> · 2K texture</span></div>
+<div class="switch"><button id="wire" aria-pressed="false" disabled>Wireframe</button><button id="reset" disabled>Reset view</button><a id="glb" download href="media/pixal.glb">Get GLB <svg><use href="#arrow"/></svg></a></div></div>
+</section>
+<div class="annotation"><p>Two reconstructions from one concept. Compare the lens rim and front claws, then rotate the shell to see how each model filled in the hidden side. Both are mesh studies with baked surface maps.</p><div class="sources"><button data-piece="crab">View concept <svg><use href="#arrow"/></svg></button><button data-piece="refit">Compare paint <svg><use href="#arrow"/></svg></button><button data-piece="cutout">Cutout <svg><use href="#arrow"/></svg></button></div></div>
+<section class="material split">
+<div><h2>Under the paint</h2>
+<p id="mat-copy">A recessed seam collects dirt. Worn edges expose a dark primer and the more reflective metal beneath. Move the light to catch the change in roughness.</p>
+<div class="switch" id="coatings"><button data-mat="enamel" aria-pressed="true">Enamel</button><button data-mat="salt" aria-pressed="false">Salt crust</button></div>
+<label for="light">Light angle <output id="angle">35°</output></label><input type="range" id="light" min="-85" max="85" value="35">
+<a class="link" href="https://github.com/mcbradd/local-atelier/blob/main/scripts/material.py">View the 2K map generator <svg><use href="#arrow"/></svg></a></div>
+<div><div class="sphere"><img src="media/enamel-rig.webp" alt="Enamel material on a test sphere" loading="lazy" id="mat-poster"><div id="material"></div></div><div id="maps"></div></div>
+</section>
+<section class="effects split">
+<button class="fx" data-piece="discharge"><img loading="lazy" src="media/fx.webp" alt="Electrical arc and sparks"><i><svg><use href="#play"/></svg></i></button>
+<div><h2>Ground strike</h2><p>A blue charge collapses into a spray of hot debris. Each of the 2,300 particles follows its own path under gravity, drag and bounce. The burst packs into 64 frames for playback on a single quad.</p>
+<a class="link" href="media/discharge-8x8.png" download>Get the 8 × 8 sprite sheet <svg><use href="#arrow"/></svg></a></div>
+</section>
+<section class="mix split"><div><h2>Reel audio</h2><p>Isolate the score and three sound effects from the reel. The music came from ACE-Step 1.5 and the effects from Stable Audio 3.</p></div>
+<div id="tracks"></div></section>
+<section class="gallery"><div class="section-line"><h2>Style studies</h2></div>
+<div id="studies"></div></section>
+<section id="about" class="split"><div><h2>Bradd McBrearty</h2></div>
+<div><p>I build tools and visual worlds for games. This collection explores how a single workstation can carry an idea from a concept frame into motion, geometry and sound.</p>
+<p>Created with Codex assistance for pipeline development, generation and presentation. The repository includes reusable workflows and production scripts.</p>
+<a class="link" href="https://github.com/mcbradd/local-atelier">Explore the pipeline <svg><use href="#arrow"/></svg></a></div></section>
+</main>
+<footer><a href="mailto:bradd.mcbrearty@gmail.com">bradd.mcbrearty@gmail.com <svg><use href="#arrow"/></svg></a><a href="#top">Back to top</a></footer>
+<dialog id="screen" aria-labelledby="piece-title"><div class="bar"><h2 id="piece-title"></h2><button id="close" aria-label="Close" autofocus><svg><use href="#close-icon"/></svg></button></div><div id="player"></div><div class="caption"><p id="notes"></p><a id="recipe" class="link">View workflow <svg><use href="#arrow"/></svg></a></div></dialog>
+</body></html>

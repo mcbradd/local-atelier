@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.glb binary
+*.woff2 binary
+*.mp4 binary
+*.mp3 binary
+*.png binary
+*.webp binary
+site/js/view.js -whitespace
+site/fonts/*-LICENSE.txt -whitespace

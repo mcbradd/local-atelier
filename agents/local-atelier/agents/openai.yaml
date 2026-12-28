@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local Atelier"
+  short_description: "Create images, motion, game assets and audio locally"
+  default_prompt: "Use $local-atelier to generate and check local media for this project."
