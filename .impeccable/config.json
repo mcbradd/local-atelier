@@ -1,1 +1,18 @@
-{"buildPath":"comp"}
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-28T06:23:59.210Z",
+        "reason": "The photograph deliberately reaches the hero edges. On the live page at 30 widths from 320 to 1920 CSS pixels, the title and play control keep at least 19px on the left, 136px on the right and 22px below."
+      }
+    ]
+  }
+}

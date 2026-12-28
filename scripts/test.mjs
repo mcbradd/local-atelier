@@ -18,6 +18,16 @@ try{
   await p.goto(url,{waitUntil:'load',timeout:60000})
   await p.evaluate(()=>document.fonts.ready)
   await p.screenshot({path:dir+'/'+name+'.png'})
+  // The photo fills the section. Only the title and play control need an inset.
+  const heroInset=await p.locator('.hero').evaluate(section=>{
+   const bounds=section.getBoundingClientRect()
+   return Math.min(...['h1','.reel'].map(selector=>{
+    const rect=section.querySelector(selector).getBoundingClientRect()
+    return Math.min(rect.left-bounds.left,bounds.right-rect.right,
+     rect.top-bounds.top,bounds.bottom-rect.bottom)
+   }))
+  })
+  assert(heroInset>=12,name+' hero text inset was '+heroInset+'px')
   // Mobile layout can widen innerWidth to fit overflowing content.
   assert(await p.evaluate(target=>document.documentElement.scrollWidth<=target,width),name+' overflow')
   assert(await p.locator('.wave').evaluateAll(waves=>waves.length===4&&waves.every(wave=>
