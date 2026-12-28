@@ -26,8 +26,28 @@ try{
   console.log(name,'first screen')
   if(width===1440||width===390){
    const click=async selector=>{await p.locator(selector).click()}
+   async function alternate(){
+    const initial=await p.locator('dialog video').getAttribute('src')
+    await click('#alternate')
+    await p.waitForFunction(old=>{
+     const video=document.querySelector('dialog video')
+     return video?.getAttribute('src')!==old && video?.currentTime>0
+    },initial)
+    await click('#alternate')
+    await p.waitForFunction(old=>{
+     const video=document.querySelector('dialog video')
+     return video?.getAttribute('src')===old && video.currentTime>0
+    },initial)
+   }
+   if(width===1440){
+    await click('nav [data-piece="reel"]')
+    await p.waitForFunction(()=>document.querySelector('dialog video')?.currentTime>0)
+    await p.keyboard.press('Escape')
+    await p.waitForFunction(()=>!document.querySelector('dialog video'))
+   }
    await click('.reel')
    await p.waitForFunction(()=>document.querySelector('dialog video')?.currentTime>0.05)
+   await alternate()
    await p.keyboard.press('Escape')
    await p.waitForFunction(()=>!document.querySelector('dialog video'))
    await p.locator('.stage').scrollIntoViewIfNeeded()
@@ -66,6 +86,8 @@ try{
    for(const locator of await p.locator('.strip button,.fx,#studies button,.annotation button').all()){
     await locator.click()
     await p.waitForFunction(()=>document.querySelector('dialog img')?.naturalWidth>0||document.querySelector('dialog video')?.currentTime>0)
+    if((await locator.getAttribute('data-piece')).startsWith('rush-'))await alternate()
+    else assert(await p.locator('#alternate').isHidden())
     await click('#close')
    }
    await p.evaluate(async()=>{await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}));scrollTo(0,0)})

@@ -4,7 +4,9 @@
 
 A pilot, a survey robot and a rally across a dry lake. This is Bradd McBrearty’s collection of local AI and technical art experiments, developed with Codex. The same workstation generated the frames, reconstructed the robot, rendered its turntable, simulated the impact and produced the soundtrack.
 
-![Pilot on the flats](site/media/pilot.webp)
+![Pilot on the flats](site/assets/plates/pilot.webp)
+
+The four [widescreen studies](docs/production.md#widescreen-shot-studies) pair a new motion test with a related original take. Each includes the starting image, an editable graph and the seed. The film viewer also opens the rear pursuit shot.
 
 ## Try it locally
 

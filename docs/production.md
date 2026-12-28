@@ -13,6 +13,25 @@
 | Score and effects | Listen to the instrumental and isolated engine, pincer clicks and wind. The film mixes sections from those four recordings. |
 | Style range | A miniature courier, floating restaurant, ring and print test tactile, isometric, product and graphic direction. |
 
+## Widescreen shot studies
+
+The opening artwork and the four shot cards grew out of a local Z-Image Turbo mockup. Qwen Image Edit 2511 generated clean artwork from references for each region. Real-ESRGAN enlarged the pilot portrait before the final 2592 × 1120 export. HTML draws the title and controls separately. The hero is a poster for the film.
+
+Open a card to see its motion test. The second playback button switches to a related shot from the original collection. The running figure and the many-legged robot are concept studies. Inspect foot contact and leg continuity before using these takes in a final sequence.
+
+| Input | Motion workflow | Seed | Related shot |
+| --- | --- | ---: | --- |
+| [The navigator](../site/assets/plates/navigator.png) | [Helmet turn](../workflows/rush-navigator.json) | 122 | Visor study |
+| [Dust trail](../site/assets/plates/rover.png) | [Dune run](../workflows/rush-rover.json) | 445 | Low tracking shot |
+| [Field scout](../site/assets/plates/scout.png) | [Mechanical walk](../workflows/rush-scout.json) | 596 | Blender turntable of a different scout design |
+| [The sprint](../site/assets/plates/station.png) | [Profile run](../workflows/rush-station.json) | 980 | Relay station |
+
+The four additional Wan 2.2 shots each use 65 frames at 1008 × 432 and 16 fps. In ComfyUI, stage the matching PNG in the input folder and supply a motion prompt. An example for the local CLI follows.
+
+```powershell
+& $python atelier.py video --input .\site\assets\plates\rover.png --seed 445 --width 1008 --height 432 --frames 65 --prompt "Track the truck across the dunes as the tires kick up a stream of sand."
+```
+
 ## Workstation choices
 
 The system uses the native model paths in [ComfyUI v0.50.0](https://github.com/Comfy-Org/ComfyUI/tree/v0.50.0) and the Windows CUDA 13.0 wheels for PyTorch 2.9.1. The clean runtime is independent of existing portable builds and third-party node packs. Model loaders search the dedicated directory before the shared library. New weights stay on NVMe. Model metadata, exact paths and file hashes are in the [manifest](../scripts/models.json).

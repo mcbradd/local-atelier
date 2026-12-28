@@ -23,8 +23,8 @@ for name in ['enamel','salt']:
     still(name+'-rig',source/(name+'-rig/0000.png'))
     for tex in ['normal','color','orm','height']:
         still(name+'-'+tex,source/'maps'/name/(tex+'.png'),1024,96)
-for key in ['pilot','salt','rover','pursuit']:
-    src=source/(key+('-motion' if key!='pursuit' else '')+'_00001_.mp4')
+for key in ['pilot','salt','rover','pursuit','rush-navigator','rush-rover','rush-scout','rush-station']:
+    src=source/(key+('-motion' if key in ('pilot','salt','rover') else '')+'_00001_.mp4')
     ff('-i',src,'-map_metadata','-1','-c','copy','-movflags','+faststart',public/(key+'.mp4'))
 for name in ['discharge.mp4','discharge-8x8.png']:shutil.copyfile(source/'fx'/name,public/name)
 ff('-ss',.6,'-i',public/'discharge.mp4','-frames:v',1,'-quality','90',public/'fx.webp')

@@ -1,6 +1,6 @@
 @font-face{font-family:Anton;src:url(fonts/anton.woff2);font-display:swap}
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2);font-weight:200 800;font-display:swap}
-:root{--paper:#f8f7f2;--ink:#151d1e;--red:#ed4921;--p:6.35vw;--line:#c3c6bf;--poster:Anton,Impact,sans-serif;color:var(--ink);background:var(--paper);font:500 16px/1.55 Manrope,sans-serif;scroll-behavior:smooth;scrollbar-color:#8a968d var(--paper)}
+:root{--paper:#fcfcf9;--ink:#151d1e;--red:#f3310d;--p:6.46vw;--line:#c3c6bf;--poster:Anton,Impact,sans-serif;color:var(--ink);background:var(--paper);font:500 16px/1.55 Manrope,sans-serif;scroll-behavior:smooth;scrollbar-color:#8a968d var(--paper)}
 *{box-sizing:border-box}
 body,h1,h2,p{margin:0}
 ::selection{background:#ffac7b;color:#111}
@@ -16,33 +16,34 @@ svg{width:1.1em;height:1.1em;vertical-align:-.17em}
 .skip:focus{top:0}
 header,nav,.bar,.caption,footer,.stage-head,.stage-foot,.annotation,.switch,.reel,.section-line{display:flex;align-items:center;justify-content:space-between}
 header,footer{padding:0 var(--p)}
-header{height:clamp(74px,6.65vw,110px)}
+header{height:clamp(74px,7.64vw,154px)}
 .brand,h1,h2{font:400 5.15vw/.99 var(--poster);text-transform:uppercase;letter-spacing:-.018em}
-.brand{font-size:clamp(23px,2.05vw,47px);letter-spacing:-.014em}
-nav{gap:3.6vw;font-size:clamp(.9rem,1.17vw,1.25rem)}
-nav a,footer a{padding:10px 0}
-nav a:hover,.link:hover,.annotation button:hover,footer a:hover{color:#b3310d}
-.hero{position:relative;isolation:isolate;background:#233637;height:clamp(510px,43vw,850px);overflow:hidden}
+.brand{font-size:clamp(23px,2.36vw,50px);letter-spacing:.004em;transform:scaleX(1.21);transform-origin:left}
+nav{gap:3.78vw;font-size:clamp(1rem,1.55vw,1.8rem)}
+nav a,nav button{font-weight:600}
+nav a,nav button,footer a{padding:10px 0}
+nav a:hover,nav button:hover,.link:hover,.annotation button:hover,footer a:hover{color:#b3310d}
+.hero{position:relative;isolation:isolate;background:#233637;height:43.2vw;overflow:hidden}
 .hero-image,.hero:after{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 33%;z-index:-2}
-.hero:after{content:'';background:linear-gradient(90deg,#0b242b55,transparent 63%),linear-gradient(0deg,#151a2050,transparent 35%);z-index:-1}
+.hero:after{content:'';background:linear-gradient(0deg,#25140530,transparent 26%);z-index:-1}
 .hero-copy{height:100%;padding-left:var(--p);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff9e9}
 h1{position:relative;font-size:clamp(128px,13.3vw,264px);line-height:.995;letter-spacing:-.025em}
 h1:before,main h2:before{content:'';display:block;background:linear-gradient(var(--red) 0 33%,transparent 33% 66%,var(--red) 66%)}
 h1:before{height:.18em;width:3.5vw;position:absolute;right:calc(100% + 2.85vw);top:.765em}
-.reel{margin-top:2.65vw;gap:1vw;font-size:clamp(18px,1.65vw,32px);text-shadow:0 1px 6px #0007}
+.reel{position:relative;z-index:1;margin-top:2.65vw;gap:1vw;font-size:clamp(18px,1.65vw,32px);text-shadow:0 1px 6px #0007}
 i{display:inline-grid;place-items:center;width:2.2em;aspect-ratio:1;border-radius:50%;background:var(--paper);color:var(--ink)}
 .reel i{background:#fff9e9}
 .reel:hover i,.strip button:hover i,.fx:hover i{background:var(--red);color:white;transform:scale(1.09)}
-.reel small{font-size:.68em;font-weight:650;border-left:1px solid #fff9;padding-left:1vw;font-variant-numeric:tabular-nums}
 .strip,#studies{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2vw}
-.strip{padding:3.2vw var(--p) 5vw}
+.strip{padding:3.2vw var(--p) 5vw;gap:2.8vw}
 .strip button,#studies button{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:center;gap:12px;font-size:clamp(.9rem,1.15vw,1.4rem)}
 .strip span,#studies span,.fx,.sphere{position:relative;display:block;overflow:hidden;grid-column:1/-1}
-.strip span{border-radius:4px}
+.strip span{border-radius:5px}
 .strip img,#studies img{aspect-ratio:1.58;object-fit:cover;transition:transform .65s cubic-bezier(.12,.8,.2,1)}
+.strip img{aspect-ratio:7/3}
 .strip button:hover img,#studies button:hover img{transform:scale(1.045)}
 .strip i,.fx i{position:absolute;left:6%;bottom:9%;font-size:.9em}
-.strip small{color:#5c6868;justify-self:end;font-variant-numeric:tabular-nums}
+.strip small{color:#556161;justify-self:end;font-variant-numeric:tabular-nums}
 .split{margin:0 var(--p);padding:5.7vw 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;border-top:1px solid var(--line)}
 .split p:not(.eyebrow),.annotation p,.caption p{font-size:clamp(1rem,1.27vw,1.4rem);max-width:62ch;line-height:1.6}
 p+p{margin-top:1rem}
@@ -104,7 +105,16 @@ html:has(dialog[open]){overflow:hidden}
 #player{background:#080d0e}
 #player>*{width:100%;max-height:68dvh;object-fit:contain}
 .caption p{font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem 1.4rem}
+#alternate{color:#ffb78f}
+#alternate:hover{color:white}
 .caption .link:hover{color:#ffaa81}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:open-study .24s cubic-bezier(.16,.8,.3,1)}
+ #player>*{animation:load-take .24s ease-out}
+ @keyframes open-study{from{opacity:0;transform:translateY(10px)}}
+ @keyframes load-take{from{opacity:.25}}
+}
 [hidden]{display:none!important}
 @media(max-width:940px){
  :root{--p:5vw}
@@ -120,18 +130,17 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:720px){
  header{height:68px}
- .brand{font-size:20px}
+ .brand{font-size:20px;transform:none}
  nav{font-size:.81rem;gap:4vw}
- nav a:nth-child(2){display:none}
+ nav button{display:none}
  nav svg{display:none}
  .hero{height:119vw;max-height:690px}
- .hero-image{object-position:69% top}
+ .hero-image{object-position:78% top}
  .hero:after{background:linear-gradient(0deg,#0b181cdc,transparent 70%),linear-gradient(90deg,#152a2f47,transparent 75%)}
  .hero-copy{justify-content:flex-end;padding:0 0 7vw 6vw}
  h1{font-size:20vw;line-height:.98}
  h1:before{right:calc(100% + 2.6vw);width:3.4vw}
  .reel{gap:12px;margin-top:5vw;font-size:18px}
- .reel small{padding-left:12px}
  .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw 3.4vw;padding:6vw var(--p) 10vw}
  .strip i{font-size:.78rem}
  .split,.effects,.mix{grid-template-columns:1fr;gap:1.8rem;padding:12vw 0}
@@ -152,23 +161,34 @@ html:has(dialog[open]){overflow:hidden}
  .bar,.caption{padding:.7rem 1rem}
  #player>*{max-height:56dvh}
  .caption p{font-size:.92rem}
+ .actions{justify-content:flex-start;font-size:.9rem}
 }
 @media(max-width:370px){.brand{font-size:17px}nav{gap:3vw;font-size:.78rem}.strip button{font-size:.77rem}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .effects .fx{grid-column:auto}
-.brand{display:flex;gap:1.5vw;align-items:center}
-.brand span{font:650 clamp(13px,1vw,19px)/1.2 Manrope,sans-serif;text-transform:none;letter-spacing:0;border-left:1px solid #999e96;padding-left:1.5vw;color:#415252}
 main h2{position:relative}
 main h2:before{position:absolute;width:calc(var(--p) * .55);right:calc(100% + var(--p)*.45);height:.23em;top:.4em}
 .material h2:before,.effects h2:before{display:none}
 .sources{display:flex;flex-wrap:wrap;gap:1.5rem}
 @media(max-width:720px){
- .brand{flex-direction:column;align-items:flex-start;gap:3px}
- .brand span{font-size:11px;border:0;padding:0}
  .effects h2:before,.material h2:before{display:block}
 }
-@media(min-width:941px){h1{transform:scaleX(1.12);transform-origin:0 50%}h1:before{right:calc(100% + 2.54vw);width:3.14vw}}
+@media(min-width:941px){
+ header{padding-top:.61vw}
+ nav{width:29.86vw;gap:0;display:grid;grid-template-columns:repeat(3,1fr) 6.1vw}
+ nav :is(a,button){justify-self:start;padding-top:12px}
+ nav button{font-size:min(1.6vw,1.85rem);margin-left:.22vw;letter-spacing:.01em}
+ nav a:nth-child(2){margin-left:.02vw}
+ nav a:nth-child(3){margin-left:.25vw}
+ .strip button:nth-child(2) img{scale:1.28;transform-origin:50% 15%}
+ .hero-copy{padding-top:6vw;justify-content:flex-start}
+ h1{margin-left:-.27vw;font-size:14.44vw;line-height:.94;letter-spacing:-.015em;transform:scaleX(1.30);transform-origin:left}
+ h1:before{top:.69em;right:calc(100% + 2.25vw);width:2.52vw}
+ .reel{margin-top:2.3vw;gap:1.55vw;font-size:1.72vw;font-weight:700}
+ .reel i{width:2em}
+ .strip i{left:4%;bottom:5%;font-size:.72em}
+}
 #player .compare{position:relative;width:min(68dvh,100%);aspect-ratio:1;margin:auto;--cut:50%}
 .compare img,.compare input,.compare div{position:absolute;inset:0}
 .compare .after{clip-path:inset(0 0 0 var(--cut))}

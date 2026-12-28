@@ -3,8 +3,13 @@ const $=id=>document.getElementById(id)
 const base='https://github.com/mcbradd/local-atelier/blob/main/'
 const pieces={
  reel:['Salt Circuit','A cut of local Wan motion, a Blender turntable and a simulated impact. Original instrumental score with wind, mechanical clicks and a passing engine.','scripts/reel.py'],
- pilot:['The navigator','The visor holds a reflection while the pilot blinks. A single generated portrait guides 81 frames of Wan 2.2 video.','pilot-motion'],
- rover:['Dust trail','The tracking camera holds the cab in place. Look at the rotating wheels and the cloud coming off the rear tire.','rover-motion'],
+ 'rush-navigator':['The navigator','Watch the sun move across the visor as the pilot turns. The closer portrait in the reel uses a different helmet and a tighter crop.','rush-navigator'],
+ 'rush-rover':['Dust trail','Tire tracks and a plume of sand reveal the speed of the truck. Compare the lower camera in the second take.','rush-rover'],
+ 'rush-scout':['Field scout','A motion test for a many-legged scout. The alternate design in the turntable is a textured mesh rendered in Blender.','rush-scout'],
+ 'rush-station':['The sprint','A sprint across the dunes tests foot contact and stride timing. The relay station shot takes a much wider view of the desert.','rush-station'],
+ pursuit:['Rear pursuit','A chase camera follows the truck into the sunset. This shot used the verified Wan 2.2 checkpoints.','pursuit'],
+ pilot:['Visor study','The visor holds a reflection while the pilot blinks. A single generated portrait guides 81 frames of Wan 2.2 video.','pilot-motion'],
+ rover:['Low tracking shot','The tracking camera holds the cab in place. Look at the rotating wheels and the cloud coming off the rear tire.','rover-motion'],
  orbit:['Survey unit','A camera orbit in Blender Cycles. The geometry, texture and silhouette come from the Pixal3D reconstruction.','scripts/studio.py'],
  salt:['Relay station','A small figure sets the scale of the station. Water and dust move while the towers hold their painted edges.','salt-motion'],
  discharge:['Ground strike','A three-second impact study. A 3D simulation drives the sparks and their reflections. The blue ring intersects the ground plane.','scripts/discharge.py'],
@@ -18,7 +23,12 @@ const pieces={
 }
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 for(const key of ['canopy','quay','crystal','shrine']){
- $('studies').insertAdjacentHTML('beforeend','<button data-piece="'+key+'"><span><img loading="lazy" src="media/'+key+'-sm.webp" alt=""></span>'+pieces[key][0]+icon('arrow')+'</button>')
+ $('studies').insertAdjacentHTML('beforeend','<button data-piece="'+key+'"><span><img fetchpriority="low" src="media/'+key+'-sm.webp" alt=""></span>'+pieces[key][0]+icon('arrow')+'</button>')
+}
+const alternates=new Map()
+for(const [a,b] of [['reel','pursuit'],['rush-navigator','pilot'],['rush-rover','rover'],['rush-scout','orbit'],['rush-station','salt']]){
+ alternates.set(a,b)
+ alternates.set(b,a)
 }
 const screen=$('screen')
 function show(key){
@@ -41,9 +51,16 @@ function show(key){
    media.loop=key!=='reel'
    media.src='media/'+key+'.mp4'
  }
+ const next=alternates.get(key)
+ $('alternate').hidden=!next
+ if(next){
+  $('alternate').dataset.piece=next
+  $('alternate').textContent='Play '+pieces[next][0]
+ }else delete $('alternate').dataset.piece
+ $('player').querySelector('video')?.pause()
  $('player').replaceChildren(media)
  playing?.pause()
- screen.showModal()
+ if(!screen.open)screen.showModal()
  if(media.play)media.play().catch(()=>{})
 }
 document.addEventListener('click',e=>{
@@ -110,11 +127,11 @@ function maps(){
   const key=coating+'-'+name
   const title=label==='ORM'?'Occlusion, roughness, metallic':label
   pieces[key]=[title,coating==='enamel'?'Worn enamel · 1K preview of a periodic 2K material.':'Mineral crust · 1K preview of a periodic 2K material.','scripts/material.py','image']
-  $('maps').insertAdjacentHTML('beforeend','<button data-piece="'+key+'"><img loading="lazy" src="media/'+key+'.webp" alt="">'+label+'</button>')
+  $('maps').insertAdjacentHTML('beforeend','<button data-piece="'+key+'"><img fetchpriority="low" src="media/'+key+'.webp" alt="">'+label+'</button>')
  }
 }
-maps()
 async function material(){
+ if(!$('maps').childElementCount)maps()
  started=true
  const key=coating
  $('mat-poster').src='media/'+key+'-rig.webp'
@@ -157,7 +174,12 @@ for(const [id,label] of Object.entries({score:'Score',ignition:'Engine',servo:'P
  row.innerHTML='<button aria-label="Play '+label+'">'+icon('play')+'</button><b>'+label+'</b><div class="wave">'+peaks[id].map(h=>'<em style="height:'+h+'%"></em>').join('')+'<input aria-label="Seek '+label+'" type="range" min="0" max="1000" value="0"></div><small></small>'
  const button=row.querySelector('button'),seek=row.querySelector('input'),time=row.querySelector('small'),bars=row.querySelectorAll('em')
  const audio=new Audio()
- audio.preload='metadata'
+ audio.preload='none'
+ new IntersectionObserver(([entry],observer)=>{
+  if(!entry.isIntersecting)return
+  observer.disconnect()
+  if(audio.readyState===0 && audio.paused)audio.preload='metadata'
+ },{rootMargin:'250px'}).observe(row)
  audio.src='media/'+id+'.mp3'
  audio.onloadedmetadata=()=>{time.textContent=clock(Math.round(audio.duration))}
  button.onclick=()=>{if(audio.paused){playing?.pause();playing=audio;audio.play().catch(()=>{time.textContent='Retry'})}else audio.pause()}

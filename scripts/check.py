@@ -14,7 +14,7 @@ class Page(HTMLParser):
         if 'id' in a:
             assert a['id'] not in self.ids,a['id']
             self.ids.add(a['id'])
-        for key in ('src','href'):
+        for key in ('src','href','srcset'):
             if key in a:self.refs.append(a[key])
 
 def verify():
@@ -40,7 +40,13 @@ def verify():
                 if isinstance(v,list):assert v[0] in graph and isinstance(v[1],int),path
                 if isinstance(v,str) and v.endswith('.safetensors'):assert any(m['path'].endswith('/'+v) for m in models),v
                 if k in ('text','prompt','tags','lyrics'):assert v in ('','[YOUR PROMPT]','[MOTION PROMPT]','[YOUR EDIT]','[Instrumental]'),path
-    for name in ['reel','salt','orbit','rover','pilot','pursuit','discharge']:
+    shots=['rush-navigator','rush-rover','rush-scout','rush-station']
+    for name in shots:
+        recipe=json.loads(Path('workflows',name+'.json').read_text())
+        image=recipe['1']['inputs']['image']
+        assert image==name.removeprefix('rush-')+'.png'
+        assert (site/'assets/plates'/image).is_file(),image
+    for name in ['reel','salt','orbit','rover','pilot','pursuit','discharge',*shots]:
         data=(site/'media'/f'{name}.mp4').read_bytes()
         assert data[4:8]==b'ftyp' and b'avc1' in data
         if name=='reel':assert b'mp4a' in data
