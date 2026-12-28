@@ -105,6 +105,8 @@ details[open]{padding-bottom:1em}
 .premiere p{margin:1.15em 0}
 .action{display:inline-flex;gap:1em;padding:1em 1.4em;align-items:center}
 .action:hover{color:white;background:var(--rust)}
+.premiere .inspect-film{display:block;margin-top:.9em;padding:.55em 0;border-bottom:2px solid var(--red)}
+.inspect-film:hover{color:var(--rust)}
 .premiere a+a{display:block;width:max-content;margin:1.1em 0}
 .premiere small,.stem small{color:#49534e}
 .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw;margin-bottom:var(--gap)}

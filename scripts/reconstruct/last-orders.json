@@ -1,0 +1,36 @@
+{
+  "film": "last-orders",
+  "observations": "approved calibration indices only",
+  "coordinateSystem": "Y up, local bow +Z, water tile width 4.8",
+  "cameraFit": "quay/camera.py",
+  "output": "portfolio/realtime/data/last-orders/stage.json",
+  "shots": [
+    {
+      "first": 0,
+      "last": 79,
+      "set": "daylight quay"
+    },
+    {
+      "first": 80,
+      "last": 159,
+      "set": "wet quay with crate"
+    },
+    {
+      "first": 160,
+      "last": 239,
+      "set": "counter at water level"
+    }
+  ],
+  "calibrationTools": {
+    "quay/camera.py": "Rigid camera and set-dressing landmark fit",
+    "quay/tile.py": "Fixed water block outline per wide shot",
+    "quay/foam.py": "World-space paths and widths of the whitewater ridges",
+    "quay/palette.py": "One static color response per physical part class and shot"
+  },
+  "runtimeData": [
+    "stage.json",
+    "tile.json",
+    "foam.json",
+    "palette.json"
+  ]
+}

@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#f7f6ef">
 <link rel="icon" href="mark.svg"><link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script type="module" src="main.js"></script>
+<script type="module" src="../realtime/launch.js"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -33,7 +34,8 @@
 <section class="intro split" id="lab">
 <div><h2>Built on one GPU</h2></div>
 <div><p>How far can one workstation take a racing game pitch? Salt Circuit starts with four widescreen motion studies. Open a shot to see another take on the same world, from a closer tracking camera to a 3D turntable.</p>
-<p>One RTX 4090 generated the stills and footage. Further down you can turn the scout, relight the paint and listen to the engine on its own.</p></div></section>
+<p>One RTX 4090 generated the stills and footage. Further down you can turn the scout, relight the paint and listen to the engine on its own.</p>
+<button class="inspect-film" data-realtime="salt-circuit">Explore in 3D</button></div></section>
 <section class="stage" aria-labelledby="scout-title">
 <div class="stage-head"><div><h2 id="scout-title">The scout in 3D</h2></div>
 <div class="switch" id="models" aria-label="Reconstruction"><button aria-pressed="true" data-model="pixal">Pixal3D</button><button aria-pressed="false" data-model="survey">TRELLIS.2</button></div></div>

@@ -1,0 +1,179 @@
+html:has(.atelier-live[open]) { overflow: hidden }
+.atelier-live {
+  --dim: #aab8b8;
+  --accent: #ff6644;
+  background: #151d1e;
+  color: var(--paper);
+  border: 0;
+  width: min(96vw, 1450px);
+  height: min(95dvh, 1100px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  font: 630 16px/1.4 Manrope, sans-serif;
+  overscroll-behavior: contain;
+}
+.atelier-live[open] {
+  display: grid;
+  grid-template-rows: auto minmax(160px, 1fr) auto;
+  animation: none;
+}
+.atelier-live:fullscreen { width: 100%; height: 100% }
+.atelier-live::backdrop { background: #071012ee }
+.atelier-live :is(.live-head,.live-transport,.live-tools,.live-time) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.atelier-live .live-head { padding: 8px 18px }
+.atelier-live h2 { font: 400 24px/1.15 Anton, sans-serif; margin-right: auto }
+.atelier-live button, .atelier-live select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #506062;
+  padding: 0 14px;
+  min-height: 44px;
+  background: #223033;
+  cursor: pointer;
+}
+.atelier-live :is(button,select):hover { border-color: var(--paper) }
+.atelier-live button:disabled { opacity: .5; cursor: default }
+.atelier-live :is(button,select,input,canvas):focus-visible {
+  outline: 3px solid #a1d9ff;
+  outline-offset: -3px;
+}
+.atelier-live [data-action=play], .atelier-live [aria-pressed=true] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.atelier-live [data-action=play] { min-width: 90px }
+.atelier-live .live-view {
+  background: black;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-width: 0;
+}
+.atelier-live :is(canvas,.live-status) { grid-area: 1 / 1 }
+.atelier-live canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: grab;
+  touch-action: none;
+}
+.atelier-live canvas:active { cursor: grabbing }
+.atelier-live .live-status {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  background: var(--ink);
+  padding: 1rem;
+  text-align: center;
+}
+.atelier-live fieldset {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 8px 18px 16px;
+}
+.atelier-live .live-time { flex-wrap: nowrap; font-variant-numeric: tabular-nums }
+.atelier-live .live-time output { min-width: 205px; font-weight: 750 }
+.atelier-live .live-fps { color: var(--dim); font-size: .88em }
+.atelier-live .live-cuts { display: flex; gap: 12px }
+.atelier-live .live-cuts button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid #506062;
+  background: transparent;
+  color: var(--paper);
+}
+.atelier-live .live-cuts b { color: var(--dim); font-size: .88em }
+.atelier-live .live-cuts [aria-pressed=true] { border-color: var(--accent) }
+.atelier-live .live-cuts [aria-pressed=true] b { color: var(--accent) }
+.atelier-live input {
+  min-width: 0;
+  height: 36px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.atelier-live .live-time input {
+  appearance: none;
+  flex: 1;
+  background: linear-gradient(90deg,var(--accent) var(--progress),#506062 var(--progress)) center / 100% 4px no-repeat;
+  margin: 0 12px;
+}
+.atelier-live .live-time input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--accent);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.atelier-live .live-time input::-moz-range-thumb {
+  background: var(--accent);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+}
+.atelier-live label { display: flex; align-items: center; gap: 8px }
+.atelier-live .live-tools { gap: 8px 22px }
+.atelier-live .live-tools span { margin-left: auto; color: var(--dim) }
+@media (max-width: 1140px) {
+  .atelier-live .live-tools span { display: none }
+  .atelier-live .live-tools { gap: 8px }
+  .atelier-live button, .atelier-live select { padding: 0 9px }
+}
+@media (max-width: 900px) {
+  .atelier-live .live-cuts button { justify-content: center }
+  .atelier-live .live-cuts span { display: none }
+}
+@media (max-width: 680px) {
+  .atelier-live .live-cuts button { min-height: 40px }
+  .atelier-live { width: 100vw; height: 100dvh; font-size: 14px }
+  .atelier-live .live-head, .atelier-live fieldset { padding: 8px 10px }
+  .atelier-live h2 { font-size: 19px }
+  .atelier-live button, .atelier-live select { padding: 0 9px }
+  .atelier-live .live-time { flex-wrap: wrap; justify-content: space-between }
+  .atelier-live .live-time input { order: 3; flex-basis: 100%; height: 30px; margin: 0 }
+  .atelier-live .live-transport { display: grid; grid-template-columns: repeat(3,1fr); width: 100% }
+  .atelier-live .live-tools { gap: 8px }
+  .atelier-live .live-tools label:last-of-type { flex: 1; min-width: 115px }
+  .atelier-live .live-tools input { width: 100% }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .atelier-live[open] {
+    grid-template: auto 1fr / minmax(0, 1fr) 270px;
+    width: 100vw;
+    height: 100dvh;
+    font-size: 13px;
+  }
+  .atelier-live .live-head { grid-column: 1 / -1; padding: 4px 8px }
+  .atelier-live .live-cuts button { justify-content: center }
+  .atelier-live .live-cuts span { display: none }
+  .atelier-live fieldset { display: block; overflow-y: auto; padding: 4px 8px }
+  .atelier-live .live-transport { display: grid; grid-template-columns: repeat(3,1fr) }
+  .atelier-live .live-tools { gap: 4px; margin-top: 8px }
+  .atelier-live button { padding: 0 6px }
+  .atelier-live .live-time { flex-wrap: wrap }
+  .atelier-live .live-time input { order: 3; flex-basis: 100%; margin: 0 }
+}
+@media (max-width: 510px) and (orientation: landscape) {
+  .atelier-live[open] { grid-template-columns: minmax(0, 1fr) 175px }
+  .atelier-live .live-transport { grid-template-columns: 1fr 1fr }
+  .atelier-live [data-action=play] { min-width: 0 }
+  .atelier-live .live-time output { min-width: 0 }
+  .atelier-live .live-cuts { gap: 3px }
+  .atelier-live h2 { font-size: 17px }
+}

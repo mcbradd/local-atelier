@@ -47,6 +47,8 @@ i{display:inline-grid;place-items:center;width:2.2em;aspect-ratio:1;border-radiu
 .split{margin:0 var(--p);padding:5.7vw 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;border-top:1px solid var(--line)}
 .split p:not(.eyebrow),.annotation p,.caption p{font-size:clamp(1rem,1.27vw,1.4rem);max-width:62ch;line-height:1.6}
 p+p{margin-top:1rem}
+.intro .inspect-film{margin-top:1em;padding:.55em 0;border-bottom:2px solid var(--red)}
+.inspect-film:hover{color:#af2c0d}
 
 
 h2+p{margin:1.6rem 0}

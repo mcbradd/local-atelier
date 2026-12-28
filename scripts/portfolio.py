@@ -195,6 +195,8 @@ def film(d,nxt,prev,mb):
 <div class="premiere" style="--shape:{w}/{h}">{cinema('film.mp4','01.webp',d['title'],ALTS[d['key']])}
 <div><h2>{d['line']}</h2><p>{d['logline']}</p>
 <a class="action" href="#shots">Shot breakdown {DOWN}</a>
+<button class="inspect-film" data-realtime="{slug}">Explore in 3D</button>
+<script type="module" src="../realtime/launch.js"></script>
 <a href="#kit">Get the project {DOWN}</a>
 <small>Original score &amp; effects · No dialogue</small></div></div></section>
 {shots(d)}{compare(d)}{sound(d)}
@@ -216,6 +218,16 @@ def build():
     with tempfile.TemporaryDirectory(dir='.') as temp:
         stage=Path(temp)
         shutil.copytree('site',stage/SALT)
+        realtime=Path('portfolio/realtime')
+        if (realtime/'player.js').is_file():
+            for path in realtime.rglob('*'):
+                if path.is_symlink() or any(p.startswith('.') for p in path.relative_to(realtime).parts):
+                    raise ValueError(f'Unexpected realtime asset {path}')
+                if path.is_file() and not 0 < path.stat().st_size < 40*1024**2:
+                    raise ValueError(f'Invalid realtime asset size {path}')
+            shutil.copytree(realtime,stage/'realtime')
+        else:
+            raise RuntimeError('Build the realtime player with npm run build:realtime')
         (stage/'workflows').mkdir()
         for graph in Path('workflows').glob('*.json'):
             (stage/'workflows'/graph.name).write_bytes(graph.read_text(encoding='utf8').encode())

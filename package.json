@@ -4,6 +4,7 @@
  "type": "module",
  "scripts": {
   "build": "node scripts/build.mjs",
+  "build:realtime": "node scripts/build-realtime.mjs",
   "test": "node scripts/test.mjs"
  },
  "dependencies": {
