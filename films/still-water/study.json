@@ -1,0 +1,54 @@
+{
+  "key": "shrine",
+  "slug": "still-water",
+  "title": "Still Water",
+  "craft": "Animated woodcut",
+  "line": "The quiet after a departure.",
+  "logline": "A fisherman and a heron share the lake. One leaves, the other stays, and the water keeps moving.",
+  "idea": "Hold the red disc in the same part of the frame while the bird changes scale. The final shot gives most of the paper back to the sky.",
+  "art": "Leave negative space ahead of the wings. The black marks in the reflection carry motion after the heron has gone.",
+  "limits": "The broad gestures read at screen size. Fine ink marks can shimmer between frames, especially in the wing tips and distant trees.",
+  "size": [
+    960,
+    544
+  ],
+  "effects": [
+    "Lake air",
+    "Wingbeats"
+  ],
+  "score": [
+    "Plucked strings and air",
+    "A lone plucked note opens into a broad chord as the bird lifts. The tail of the last note leaves room for the lake."
+  ],
+  "shots": [
+    {
+      "name": "Two silhouettes",
+      "note": "Start with a still tree line and a figure so small the viewer has to find it.",
+      "motion": "The heron tips its head toward a ripple. The fisherman drifts slowly across the lake.",
+      "frame": "Carved black ink heron and lone boatman on a mountain lake, ivory paper with one vermilion sun.",
+      "seed": 829,
+      "editSeed": null
+    },
+    {
+      "name": "Lift",
+      "note": "The wing cuts through the pale sky. The dark water carries the last trace of the bird’s weight.",
+      "motion": "The heron rises, wings beating above expanding ripples. Keep the woodcut lines and red sun.",
+      "frame": "Open the white heron’s wings above the lake. Keep the ink border, tiny boat and single red sun.",
+      "seed": 830,
+      "editSeed": 11422
+    },
+    {
+      "name": "The crossing",
+      "note": "The boat stays low while distant birds pass the sun. End before the lake feels empty.",
+      "motion": "A flock crosses the red disc as the boat drifts. Leave the trees and hills still.",
+      "frame": "Replace the large heron with a distant flock over a lone small fishing boat. Keep the same ivory paper and black trees.",
+      "seed": 831,
+      "editSeed": 11423
+    }
+  ],
+  "effectSeeds": [
+    6214,
+    6215
+  ],
+  "cueAt": 5.51
+}

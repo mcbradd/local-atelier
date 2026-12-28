@@ -2,7 +2,7 @@ import {chromium} from 'playwright'
 import {AxeBuilder} from '@axe-core/playwright'
 import assert from 'node:assert/strict'
 import {mkdir} from 'node:fs/promises'
-const url=process.argv[2]||'http://127.0.0.1:4175/'
+const url=process.argv[2]||'http://127.0.0.1:4175/salt-circuit/'
 const dir=process.env.EVIDENCE||'.impeccable/review'
 await mkdir(dir,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -93,7 +93,9 @@ try{
    await p.waitForSelector('.track:nth-child(2).active')
    assert.equal(await p.locator('.track.active').count(),1)
    await click('.track.active button')
-   for(const locator of await p.locator('.strip button,.fx,#studies button,.annotation button').all()){
+   assert.equal(await p.locator('#studies a').count(),4)
+   assert.equal(await p.locator('nav a').first().getAttribute('href'),'../#films')
+   for(const locator of await p.locator('.strip button,.fx,.annotation button').all()){
     await locator.click()
     await p.waitForFunction(()=>document.querySelector('dialog img')?.naturalWidth>0||document.querySelector('dialog video')?.currentTime>0)
     if((await locator.getAttribute('data-piece')).startsWith('rush-'))await alternate()

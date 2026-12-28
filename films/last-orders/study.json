@@ -1,0 +1,54 @@
+{
+  "key": "quay",
+  "slug": "last-orders",
+  "title": "Last Orders",
+  "craft": "Isometric diorama",
+  "line": "One more place at the counter.",
+  "logline": "A floating noodle shop closes for the night. Out on the water, one small customer still needs a seat.",
+  "idea": "First see the entire boat, then the distance between the two cats. Cut in close only when that distance has disappeared.",
+  "art": "Keep the awning and lanterns in place as the surrounding blue darkens. A warm counter is a promise before it becomes a refuge.",
+  "limits": "The rescue happens between shots. A paw-by-paw climb would ask the model to maintain more contact points than this tiny scene can support.",
+  "size": [
+    912,
+    608
+  ],
+  "effects": [
+    "Hull creaks",
+    "Kitten call"
+  ],
+  "score": [
+    "Reeds and soft keys",
+    "A swaying bass under two bell notes gives way to a second melody. The two parts settle together in the last bar."
+  ],
+  "shots": [
+    {
+      "name": "Closing time",
+      "note": "The fish sets the scale of the little shop. The deck stays in frame as the water moves.",
+      "motion": "A blue cat looks toward the water. Waves lap at the blue hull and lanterns sway.",
+      "frame": "Isometric toy boat with a red roof, a tiny blue cat and a noodle stand on a square of turquoise sea.",
+      "seed": 629,
+      "editSeed": null
+    },
+    {
+      "name": "A call from the dock",
+      "note": "The orange kitten sits across a strip of dark water. Its call arrives just before the cut.",
+      "motion": "Light rain falls over the dock. A small orange kitten on a wooden crate bobs in the waves.",
+      "frame": "Turn day into indigo evening with rain, bright windows and an orange kitten on a crate near the dock.",
+      "seed": 630,
+      "editSeed": 11222
+    },
+    {
+      "name": "Stay a little longer",
+      "note": "Cut to the red awning. The lantern now lights two faces and the distant water falls out of focus.",
+      "motion": "Two cats lean together, eyes closing under a paper lantern as their boat rocks.",
+      "frame": "Frame the blue and orange cats side by side beneath the warm red awning, sheltered from rain.",
+      "seed": 631,
+      "editSeed": 11223
+    }
+  ],
+  "effectSeeds": [
+    6194,
+    6195
+  ],
+  "cueAt": 4.28
+}

@@ -22,8 +22,8 @@ const pieces={
  shrine:['Still water','A graphic print study with a single red accent. The direction of the cuts separates water, trees and feathers.','shrine','image']
 }
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
-for(const key of ['canopy','quay','crystal','shrine']){
- $('studies').insertAdjacentHTML('beforeend','<button data-piece="'+key+'"><span><img fetchpriority="low" src="media/'+key+'-sm.webp" alt=""></span>'+pieces[key][0]+icon('arrow')+'</button>')
+for(const [key,slug] of Object.entries({canopy:'forest-delivery',quay:'last-orders',crystal:'contour',shrine:'still-water'})){
+ $('studies').insertAdjacentHTML('beforeend','<a href="../'+slug+'/"><span><img fetchpriority="low" src="media/'+key+'-sm.webp" alt=""></span>'+pieces[key][0]+icon('arrow')+'</a>')
 }
 const alternates=new Map()
 for(const [a,b] of [['reel','pursuit'],['rush-navigator','pilot'],['rush-rover','rover'],['rush-scout','orbit'],['rush-station','salt']]){

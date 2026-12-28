@@ -1,0 +1,54 @@
+{
+  "key": "crystal",
+  "slug": "contour",
+  "title": "Contour",
+  "craft": "Jewelry study",
+  "line": "What a ring remembers.",
+  "logline": "A hand closes around an emerald. An old wedding photograph tells us who wore it first.",
+  "idea": "The same green glint crosses stone, skin and paper. Scale and touch carry the shift from a product shot to a family memory.",
+  "art": "Look at the green light under the stone. It leads the eye to the palm and then to the edge of an old print.",
+  "limits": "The setting changes slightly between shots. This is an heirloom story. Product approval would require a single dimensional model of the ring.",
+  "size": [
+    912,
+    608
+  ],
+  "effects": [
+    "Mantel clock",
+    "Photo paper"
+  ],
+  "score": [
+    "Felt keys and strings",
+    "A low note holds under the ticking clock. The melody waits until the ring rests in the palm, then softens as the print fills the frame."
+  ],
+  "shots": [
+    {
+      "name": "On stone",
+      "note": "Start close with hard side light. Leave enough black around the gold to see the setting clearly.",
+      "motion": "A narrow shaft of light crosses the emerald as the camera moves in very slowly.",
+      "frame": "A sculptural gold ring surrounding a large oval emerald on volcanic rock, black studio, grazing light.",
+      "seed": 729,
+      "editSeed": null
+    },
+    {
+      "name": "In her hand",
+      "note": "The ridges in the rock give way to lines in the palm. A green reflection makes contact visible.",
+      "motion": "A weathered palm tilts toward the light. The stone stays still as light crosses the skin.",
+      "frame": "Place the ring in an older woman’s open palm near a window. Keep the emerald small and the skin texture visible.",
+      "seed": 730,
+      "editSeed": 11322
+    },
+    {
+      "name": "On paper",
+      "note": "The couple is fictional. Their portrait is soft enough for the foreground ring to stay in focus.",
+      "motion": "A slow push toward a vintage wedding print. Dust moves in a sunbeam above the paper.",
+      "frame": "Place the jewel beside dried flowers on the border of a monochrome wedding portrait in warm afternoon sunlight.",
+      "seed": 731,
+      "editSeed": 11323
+    }
+  ],
+  "effectSeeds": [
+    6204,
+    6205
+  ],
+  "cueAt": 9.46
+}

@@ -3,6 +3,8 @@ import ast, hashlib, json, re, struct
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
+from zipfile import ZipFile
+from portfolio import build, FILMS
 
 class Page(HTMLParser):
     def __init__(self):
@@ -14,16 +16,44 @@ class Page(HTMLParser):
         if 'id' in a:
             assert a['id'] not in self.ids,a['id']
             self.ids.add(a['id'])
-        for key in ('src','href','srcset'):
+        for key in ('src','href','srcset','poster'):
             if key in a:self.refs.append(a[key])
 
 def verify():
     site=Path('site')
-    html=Page()
-    html.feed((site/'index.html').read_text(encoding='utf8'))
-    for ref in html.refs:
-        if ref.startswith('#'):assert ref[1:] in html.ids,ref
-        elif not urlparse(ref).scheme:assert (site/ref).is_file(),ref
+    public=build()
+    pages={}
+    for page in public.rglob('*.html'):
+        html=Page()
+        html.feed(page.read_text(encoding='utf8'))
+        pages[page.resolve()]=html
+    assert len(pages)==6
+    for page,html in pages.items():
+        for ref in html.refs:
+            url=urlparse(ref)
+            if url.scheme:
+                assert url.scheme in ('https','mailto'),ref
+                continue
+            target=(page.parent/url.path).resolve() if url.path else page
+            if target.is_dir():target=target/'index.html'
+            assert target.is_relative_to(public.resolve()) and target.is_file(),(page,ref)
+            if url.fragment:assert url.fragment in pages[target].ids,(page,ref)
+    for slug in FILMS:
+        folder=public/slug
+        with ZipFile(folder/(slug+'.zip')) as z:
+            assert len(z.namelist())==22 and z.testzip() is None
+            for name in z.namelist():
+                if name!='README.md':assert z.read(name)==(folder/name).read_bytes()
+        data=(folder/'film.mp4').read_bytes()
+        assert data[4:8]==b'ftyp' and b'avc1' in data and b'mp4a' in data
+        for path in folder.glob('*.json'):
+            if path.name=='study.json':continue
+            g=json.loads(path.read_text(encoding='utf8'))
+            assert any(n['class_type'].startswith('Save') for n in g.values())
+            for node in g.values():
+                inputs=node['inputs']
+                if node['class_type']=='LoadImage':assert (folder/inputs['image']).is_file()
+                assert not any(str(x).startswith(('[YOUR ','[MOTION ')) for x in inputs.values())
     for path in [Path('atelier.py'),*Path('scripts').glob('*.py')]:ast.parse(path.read_text(encoding='utf8'))
     models=json.loads(Path('scripts/models.json').read_text(encoding='utf-8-sig'))
     assert len(set(m['id'] for m in models))==len(models)
@@ -58,12 +88,14 @@ def verify():
         assert sum(obj['accessors'][p['indices']]['count'] for m in obj['meshes'] for p in m['primitives'])==3*count
         assert obj['images'] and 'baseColorTexture' in obj['materials'][0]['pbrMetallicRoughness']
     assets={}
-    for path in site.rglob('*'):
+    for path in public.rglob('*'):
         if not path.is_file():continue
         data=path.read_bytes()
         assert 0<len(data)<40*1024**2,path
-        assert not any(marker in data for marker in [b'C:\\Users\\',b'G:\\Atelier',b'CLIPTextEncode',b'127.0.0.1:8199',b'github_pat_',b'hf_token']),path
-        assets[path.relative_to(site).as_posix()]=hashlib.sha256(data).hexdigest()
+        assert not any(marker in data for marker in [b'C:\\Users\\',b'G:\\Atelier',b'PRIVATE KEY-----',b'github_pat_',b'hf_token']),path
+        if path.suffix in ['.glb','.mp4','.png','.webp','.flac','.mp3']:
+            assert b'CLIPTextEncode' not in data and b'"class_type"' not in data,path
+        assets[path.relative_to(public).as_posix()]=hashlib.sha256(data).hexdigest()
     print(f'{len(assets)} publication files, {len(models)} pinned models, {len(list(Path("workflows").glob("*.json")))} workflow templates verified')
     return assets
 if __name__=='__main__':verify()

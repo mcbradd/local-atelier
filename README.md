@@ -1,12 +1,29 @@
-# Salt Circuit · Local Atelier
+# Local Atelier
 
-**[Watch the reel and inspect the assets](https://mcbradd.github.io/local-atelier/)**
+**[Watch five films](https://mcbradd.github.io/local-atelier/)** · [Browse the workflow library](https://mcbradd.github.io/local-atelier/#workflows) · [Set up a workstation](https://mcbradd.github.io/local-atelier/#setup)
 
-A pilot, a survey robot and a rally across a dry lake. This is Bradd McBrearty’s collection of local AI and technical art experiments, developed with Codex. The same workstation generated the frames, reconstructed the robot, rendered its turntable, simulated the impact and produced the soundtrack.
+Bradd McBrearty’s local AI and technical art portfolio, made with Codex assistance. A single RTX 4090 workstation produced the imagery, video, geometry, materials, effects and sound. Each project opens with a finished film and lets you inspect the decisions behind it.
 
-![Pilot on the flats](site/assets/plates/pilot.webp)
+[![A miniature courier carries a strawberry along a log](films/forest-delivery/01.webp)](https://mcbradd.github.io/local-atelier/forest-delivery/)
 
-The four [widescreen studies](docs/production.md#widescreen-shot-studies) pair a new motion test with a related original take. Each includes the starting image, an editable graph and the seed. The film viewer also opens the rear pursuit shot.
+| Film | What to look for | Project |
+| --- | --- | --- |
+| [Forest Delivery](https://mcbradd.github.io/local-atelier/forest-delivery/) | One tiny courier, a downpour and a shared meal. Compare the sweater and berry through three changes of light. | [Edit kit](https://mcbradd.github.io/local-atelier/forest-delivery/forest-delivery.zip) |
+| [Last Orders](https://mcbradd.github.io/local-atelier/last-orders/) | A kitten calls across the water. Listen for the first meow before the rain shot. | [Edit kit](https://mcbradd.github.io/local-atelier/last-orders/last-orders.zip) |
+| [Contour](https://mcbradd.github.io/local-atelier/contour/) | A jewelry study turns into a family memory through a hand and an old photograph. | [Edit kit](https://mcbradd.github.io/local-atelier/contour/contour.zip) |
+| [Still Water](https://mcbradd.github.io/local-atelier/still-water/) | A departure in woodcut. Watch the heron leave the boat behind. | [Edit kit](https://mcbradd.github.io/local-atelier/still-water/still-water.zip) |
+| [Salt Circuit](https://mcbradd.github.io/local-atelier/salt-circuit/) | A sci-fi rally with alternate takes, two textured models, relightable surfaces and a particle simulation. | [Shot recipes](docs/production.md#widescreen-shot-studies) |
+
+## Recut a film on a CPU
+
+Extract one edit kit and open a terminal inside it. Use Python 3.10+ and FFmpeg with libx264 on PATH. These commands reproduce the cut, then swap the last two shots. They leave the sources intact.
+
+```sh
+python rebuild.py
+python rebuild.py --replace 2 03.mp4 --replace 3 02.mp4 --out alternate.mp4
+```
+
+From a checkout, run `python scripts/rebuild.py films/contour`. Read the [film guide](docs/production.md#three-shot-films) to change timing, rework a score or generate a replacement with a compatible local ComfyUI server. Every kit includes eight API graphs with example prompts. No account or neural model is needed to re-edit the supplied footage.
 
 ## Try it locally
 
@@ -57,14 +74,19 @@ Run `./scripts/register.ps1` to opt in to workstation-wide discovery. This creat
 
 ## Rebuild and publish
 
-The frontend is static with self-hosted fonts, video, sound, downloadable models and a lazy Three.js viewer. The built files are checked in. Node 24 and FFmpeg are needed to rebuild the viewer bundle and audio peaks.
+Use Python 3.10+ from the repository root. The static generator assembles the portfolio and downloads in `dist/`. For Chrome tests install Node 24 and run `npm ci`. The optional `npm run build` refreshes the Salt Circuit viewer and waveforms with FFmpeg. The checked-in viewer is ready to serve.
 
 ```powershell
-npm ci
-npm run build
-py -3.14 scripts/check.py
-# Serve site/ on 127.0.0.1:4175, then run the Chrome tests
-node scripts/test.mjs http://127.0.0.1:4175/
+python scripts/check.py
+python scripts/test_kits.py
+python -m http.server 4175 --bind 127.0.0.1 --directory dist
 ```
 
-Pushing main runs the [Pages workflow](.github/workflows/pages.yml), checks the public files and publishes only `site/` with a revision marker. Confirm the live deployment with `python scripts/verify_live.py` and `node scripts/test.mjs https://mcbradd.github.io/local-atelier/`. No browser session can submit jobs to the workstation through this site.
+In another terminal, run both browser suites. The kit tests require FFmpeg and ffprobe.
+
+```powershell
+node scripts/test-portfolio.mjs http://127.0.0.1:4175/
+node scripts/test.mjs http://127.0.0.1:4175/salt-circuit/
+```
+
+Pushing main runs the [Pages workflow](.github/workflows/pages.yml), checks the generated project and publishes `dist/` with a revision marker. Verify the release with `python scripts/verify_live.py` and repeat both browser tests against the Pages URLs. The site is static. All generation commands run on the visitor’s machine.

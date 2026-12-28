@@ -1,0 +1,101 @@
+[
+  [
+    "Motion",
+    "Animate a still",
+    "Wan 2.2 · 81 frames",
+    "Keep the camera direction simple. Here, one leaf and a glance carry the middle of Forest Delivery. The two samplers share a seed and split four steps at the midpoint.",
+    "video --input films/forest-delivery/02.webp --width 912 --height 608 --frames 81 --seed 530 --prompt \"Rain rolls off the fern. The courier stays low and glances up.\"",
+    "rover-motion",
+    "forest-delivery/02.webp",
+    "forest-delivery/#shots",
+    "Inspect the take"
+  ],
+  [
+    "Image",
+    "Block in a setting",
+    "Z-Image Turbo · 9 steps",
+    "Use one simple silhouette and an uncluttered background. Lock the seed and change only the camera height before moving to a more expensive pass.",
+    "image --width 1344 --height 896 --seed 431 --prompt \"Isometric miniature floating noodle shop on a small tile of blue water, soft coral awning\"",
+    "quay",
+    "last-orders/01.webp",
+    "last-orders/#shots",
+    "See the diorama"
+  ],
+  [
+    "Editing",
+    "Change the light",
+    "Qwen Image Edit 2511 · 4 steps",
+    "Start from the same plate for every variation. Sending an edited version back through the model compounds small changes in the windows, roof and deck.",
+    "edit --input films/last-orders/01.webp --seed 11222 --prompt \"Keep the boat and its lanterns. Set the shop in night rain with a small orange kitten on a crate.\"",
+    "edit",
+    "last-orders/02.webp",
+    "last-orders/#compare",
+    "Compare the lighting"
+  ],
+  [
+    "3D",
+    "Reconstruct a game prop",
+    "TRELLIS.2 · Textured GLB",
+    "Use an isolated subject with enough white around the silhouette for the mask. Orbit the result and check the inferred back and claw gaps before retopology. Try pixal in place of mesh for a second reconstruction.",
+    "mesh --input site/media/crab.webp --faces 55000 --seed 42",
+    "survey",
+    "salt-circuit/media/survey.webp",
+    "salt-circuit/#scout-title",
+    "Turn the model"
+  ],
+  [
+    "Textures",
+    "Weather a surface",
+    "Python · 2K PBR maps",
+    "A shared field drives seam depth, dirt and exposed primer. Pack occlusion into red, roughness into green and metallic into blue. Treat the packed map and OpenGL normal as linear data.",
+    "material --kind enamel --seed 42",
+    "scripts/material.py",
+    "salt-circuit/media/enamel-rig.webp",
+    "salt-circuit/#light",
+    "Relight the material"
+  ],
+  [
+    "VFX",
+    "Build a particle atlas",
+    "Python · 8 × 8 flipbook",
+    "Simulate the arc and debris once. Play the 64 tiles in order on a camera-facing quad with straight alpha. Scrub slowly across the first bounce to check the contact point.",
+    "vfx --seed 347",
+    "scripts/discharge.py",
+    "salt-circuit/media/fx.webp",
+    "salt-circuit/media/discharge-8x8.png",
+    "Open the sprite sheet"
+  ],
+  [
+    "Sound",
+    "Place a sound cue",
+    "Stable Audio 3 Small · FLAC",
+    "Render the paper sound in isolation. Set cueAt to 9.46 in study.json to let it start just before the photograph appears. Replace cue.flac in a copy of the kit to audition a new effect.",
+    "sfx --seconds 6 --seed 6205 --prompt \"An old photographic print lifted from an album, quiet paper rustle, no voices\"",
+    "ignition",
+    "contour/03.webp",
+    "contour/#sound",
+    "Hear the layers"
+  ],
+  [
+    "Music",
+    "Score a sequence",
+    "ACE-Step 1.5 · Instrumental",
+    "For a longer cue, specify the instrumentation and rhythm together. For exact timing, edit the notes in score.py in a film kit. Both approaches produce a FLAC file for rebuild.py.",
+    "music --seconds 45 --seed 211 --prompt \"Original instrumental, muted percussion, pulsing low strings and bright analog synth, steady racing rhythm\"",
+    "score",
+    "salt-circuit/media/rover.webp",
+    "salt-circuit/#tracks",
+    "Hear the rally score"
+  ],
+  [
+    "Finishing",
+    "Rebuild the edit",
+    "Python + FFmpeg · CPU",
+    "Test the timing before spending GPU time. This version swaps the last two shots without touching the source files. The editor trims each take to 80 frames and mixes three audio layers.",
+    "scripts/rebuild.py films/still-water --replace 2 films/still-water/03.mp4 --replace 3 films/still-water/02.mp4 --out alternate.mp4",
+    "scripts/rebuild.py",
+    "still-water/03.webp",
+    "still-water/#kit",
+    "Download the edit kit"
+  ]
+]

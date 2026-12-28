@@ -1,0 +1,54 @@
+{
+  "key": "canopy",
+  "slug": "forest-delivery",
+  "title": "Forest Delivery",
+  "craft": "Miniature animation",
+  "line": "A long walk for a small kindness.",
+  "logline": "A courier has one strawberry and a forest to cross. A sudden downpour leaves a hungry snail waiting.",
+  "idea": "The red berry stays visible through three changes of light. A warm opening gives way to rain, then the smallest character gets the last look.",
+  "art": "Keep the sweater weave legible in the shadows. The fern takes most of the rain so the courier can hold still.",
+  "limits": "A second berry appears, then the two overlap as the frog sets one down. The handoff reads as a shared meal, but the fruit count drifts.",
+  "size": [
+    912,
+    608
+  ],
+  "effects": [
+    "Birdsong",
+    "Rain on leaves"
+  ],
+  "score": [
+    "Flute and marimba",
+    "A short skipping figure slows down under the fern. The same little rise comes back an octave higher when the snail appears."
+  ],
+  "shots": [
+    {
+      "name": "A full pack",
+      "note": "Follow the low line of the log. The strawberry stands out against a moss green set.",
+      "motion": "Track the little courier along the log. Give the pack a small bounce with every step.",
+      "frame": "A small green courier in a blue wool sweater carrying a ripe berry through a miniature woodland, low camera, morning sun.",
+      "seed": 529,
+      "editSeed": null
+    },
+    {
+      "name": "Wait out the rain",
+      "note": "The color shifts to indigo. Holding the camera close makes a single leaf feel like shelter.",
+      "motion": "Rain rolls off the fern. The courier stays low and glances up.",
+      "frame": "Keep the frog and its pack. Put a broad fern above its head during a cold blue downpour.",
+      "seed": 530,
+      "editSeed": 11122
+    },
+    {
+      "name": "Enough for two",
+      "note": "Return to warm backlight and bring the recipient into the frame. Hold on the gap between them.",
+      "motion": "The frog leans toward the snail with a strawberry. Soft golden pollen drifts past.",
+      "frame": "Keep the same knit sweater. Show a warm woodland reunion with a small friendly snail and a shared strawberry.",
+      "seed": 531,
+      "editSeed": 11123
+    }
+  ],
+  "effectSeeds": [
+    6184,
+    6185
+  ],
+  "cueAt": 4.55
+}

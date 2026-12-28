@@ -15,5 +15,7 @@ assets=verify()
 def match(path):
     if hashlib.sha256(get(path)).hexdigest()!=assets[path]:raise ValueError('Different bytes for '+path)
 with concurrent.futures.ThreadPoolExecutor(6) as pool:list(pool.map(match,assets))
-assert hashlib.sha256(get('')).hexdigest()==assets['index.html']
+for name,checksum in assets.items():
+    if name.endswith('index.html'):
+        assert hashlib.sha256(get(name.removesuffix('index.html'))).hexdigest()==checksum,name
 print('Verified',sha,base,len(assets),'identical assets and root page')
