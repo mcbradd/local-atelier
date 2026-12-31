@@ -228,6 +228,11 @@ def build():
             shutil.copytree(realtime,stage/'realtime')
         else:
             raise RuntimeError('Build the realtime player with npm run build:realtime')
+        guide = Path('agents/local-atelier/SKILL.md').read_text(encoding='utf8')
+        portable = guide.replace(r"'G:\Atelier\bin\atelier.cmd'", r'"$env:ATELIER_HOME\bin\atelier.cmd"')
+        portable = portable.replace('Run PowerShell with', 'Set ATELIER_HOME to the local installation folder. Run PowerShell with')
+        (stage/'local-atelier.md').write_text(portable,encoding='utf8',newline='\n')
+        shutil.copyfile('docs/production-research.md',stage/'production-research.md')
         (stage/'workflows').mkdir()
         for graph in Path('workflows').glob('*.json'):
             (stage/'workflows'/graph.name).write_bytes(graph.read_text(encoding='utf8').encode())

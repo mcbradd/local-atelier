@@ -171,9 +171,22 @@ def stage(file):
     return name
 
 def main():
+    if sys.argv[1:2] == ['guide']:
+        print((HERE/'agents/local-atelier/SKILL.md').read_text(encoding='utf8').replace(r'G:\Atelier',str(ROOT)))
+        return
+    if sys.argv[1:2] == ['changes']:
+        sys.argv.pop(1)
+        from scripts.recipe_changes import main as compare
+        return compare()
+    if len(sys.argv) > 1 and sys.argv[1] in ('review', 'layers', 'player'):
+        task = sys.argv.pop(1)
+        if task == 'player':
+            sys.exit(subprocess.call(['node', str(HERE/'scripts/player.mjs'), *sys.argv[1:]]))
+        from scripts.take_review import main as inspect
+        return inspect(task)
     import re
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task',choices=['doctor','free','image','video','mesh','pixal','cutout','edit','upscale','sfx','music','material','vfx'])
+    parser.add_argument('task',choices=['doctor','free','image','video','mesh','pixal','cutout','edit','upscale','sfx','music','material','vfx','guide','changes','review','layers','player'])
     parser.add_argument('--prompt')
     parser.add_argument('--input',type=Path)
     parser.add_argument('--seed',type=int,default=42)

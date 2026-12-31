@@ -22,6 +22,9 @@ class Page(HTMLParser):
 def verify():
     site=Path('site')
     public=build()
+    guide=(public/'local-atelier.md').read_text(encoding='utf8')
+    assert all('$studio '+task in guide for task in ('guide','doctor','changes','layers','review','player'))
+    assert '$env:ATELIER_HOME' in guide and (public/'production-research.md').is_file()
     pages={}
     for page in public.rglob('*.html'):
         html=Page()
