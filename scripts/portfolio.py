@@ -5,7 +5,8 @@ import shutil
 import tempfile
 from kits import base, kit, read
 
-REPO='https://github.com/mcbradd/local-atelier'
+ARCHIVE='https://github.com/mcbradd/local-atelier/blob/main/'
+REPO='https://github.com/mcbradd/local-atelier-tools'
 WEB='https://mcbradd.github.io/local-atelier/'
 CODE=REPO+'/blob/main/'
 FILMS=['forest-delivery','last-orders','contour','still-water']
@@ -17,8 +18,8 @@ SLIDE='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M8 6l-6 6 6 
 EXT='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 DOWN='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 21h18"/></svg>'
 PLAY='<svg aria-hidden="true" class="triangle" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></svg>'
-SETUP=r"""git clone https://github.com/mcbradd/local-atelier.git
-Set-Location local-atelier
+SETUP=r"""git clone https://github.com/mcbradd/local-atelier-tools.git
+Set-Location local-atelier-tools
 $env:ATELIER_HOME = "$HOME\Atelier"
 $env:ATELIER_LIBRARY = "$HOME\AI\models"
 $python = "$env:ATELIER_HOME\env\Scripts\python.exe"
@@ -45,6 +46,7 @@ def shell(content,title,description,image,root=''):
 <link rel="stylesheet" href="{root}atelier.css"><script src="{root}atelier.js" defer></script>
 </head><body id="top">
 <a class="skip" href="#main">Skip to content</a>
+<aside style="text-align:center;background:#18212a;color:white;padding:8px;font:15px/1.5 sans-serif">Film archive · <a style="color:white;text-decoration:underline" href="https://github.com/mcbradd/local-atelier-tools">Local Atelier development moved to local-atelier-tools ↗</a></aside>
 <header><a class="brand" href="{root or './'}"><i aria-hidden="true"></i>Bradd McBrearty</a>
 <nav aria-label="Main"><a href="{root}#films">{'All films' if root else 'Films'}</a>
 <a href="{root}#workflows">Workflows</a><a href="{root}#setup">Setup</a><a href="{REPO}">GitHub {EXT}</a></nav></header>
@@ -80,10 +82,13 @@ def tools():
     buttons,panels=[],[]
     for i,(label,title,method,guide,args,source,poster,url,cta) in enumerate(read('portfolio/recipes.json')):
         buttons.append(f'<button aria-pressed="{str(i==0).lower()}" aria-controls="recipe-{i}">{label}</button>')
-        terminal='& $python '+('' if args.startswith('scripts/') else 'atelier.py ')+args
+        if 'films/' in args or 'site/media/' in args:
+            args=args.replace('films/', '../film-archive/films/').replace('site/media/', '../film-archive/site/media/').replace('scripts/rebuild.py','../film-archive/scripts/rebuild.py')
+        terminal='& $python '+('' if args.startswith('../film-archive/scripts/') else 'atelier.py ')+args
         install=''
         if source.endswith('.py'):
-            doc=f'<a href="{CODE}{source}">{Path(source).name} {EXT}</a>'
+            base_url=ARCHIVE if source=='scripts/rebuild.py' else CODE
+            doc=f'<a href="{base_url}{source}">{Path(source).name} {EXT}</a>'
         else:
             graph=base(source)
             needed={v for n in graph.values() for v in n['inputs'].values() if isinstance(v,str) and v.endswith('.safetensors')}
@@ -101,7 +106,7 @@ def tools():
 <div><h3>{title}</h3><small>{method}</small><p>{guide}</p>{snippet(terminal)}
 <div class="resources">{doc}</div>{install}</div></article>""")
     return f"""<section class="block" id="workflows">
-<div class="heading"><h2>Workflow library</h2><p><a href="lab/">Compare tool results</a> or choose a technique. Run its PowerShell example from the cloned project after <a href="#setup">setup</a>. Each image shows a related production result.</p></div>
+<div class="heading"><h2>Workflow library</h2><p><a href="lab/">Compare tool results</a> or choose a technique. Run examples in local-atelier-tools after <a href="#setup">setup</a>. For examples with film inputs, extract the <a href="https://github.com/mcbradd/local-atelier/archive/refs/heads/main.zip">portfolio ZIP</a> alongside the tools checkout and rename the extracted local-atelier-main folder to film-archive.</p></div>
 <div class="chooser" data-picker>{''.join(buttons)}</div>{''.join(panels)}
 <div class="key"><p>ComfyUI graphs use the API format. The film kits include ready-to-run examples. In the library templates, replace prompt placeholders and input filenames before submitting.</p>
 <a href="{REPO}/tree/main/workflows">All workflow templates {EXT}</a></div></section>"""
@@ -113,12 +118,12 @@ def setup():
 <details open><summary>01 &nbsp; Recut a film without a GPU</summary>
 <div><p>Install Python 3.10 or later and FFmpeg with libx264 on your PATH. Extract the <a download href="forest-delivery/forest-delivery.zip">Forest Delivery kit</a>. Open a terminal in its folder. The first command writes my-cut.mp4. The second isolates the music against the picture.</p>
 {snippet('python rebuild.py'+chr(10)+'python rebuild.py --no-effects --out music-only.mp4')}
-<div class="resources"><a href="https://www.python.org/downloads/">Python {EXT}</a><a href="https://ffmpeg.org/download.html">FFmpeg {EXT}</a><a href="{CODE}scripts/rebuild.py">Editor source {EXT}</a></div></div></details>
+<div class="resources"><a href="https://www.python.org/downloads/">Python {EXT}</a><a href="https://ffmpeg.org/download.html">FFmpeg {EXT}</a><a href="{ARCHIVE}scripts/rebuild.py">Editor source {EXT}</a></div></div></details>
 <details><summary>02 &nbsp; Use an existing ComfyUI server</summary>
 <div><p>Extract any of the four short film kits. Check the <a href="{CODE}scripts/models.json">model paths</a> and install the weights for the stage you want. Start a compatible local ComfyUI server. From the kit folder, inspect the graph, then animate frame two. Substitute your port if it differs.</p>
 {snippet('python render_shot.py 2 --dry-run'+chr(10)+'python render_shot.py 2 --port 8188 --seed 906')}
 <p>The script uploads just the selected image to your loopback server and prints the result name. Use <code>--stage frame</code> for an image edit or <code>--image</code> for your own art.</p>
-<div class="resources"><a href="{CODE}scripts/render_shot.py">Graph runner {EXT}</a><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI {EXT}</a></div></div></details>
+<div class="resources"><a href="{ARCHIVE}scripts/render_shot.py">Graph runner {EXT}</a><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI {EXT}</a></div></div></details>
 <details><summary>03 &nbsp; Install the Windows toolchain</summary>
 <div><p>My reference machine uses an RTX 4090 with 24 GB VRAM, 64 GB RAM and NVMe storage. Have a CUDA 13 compatible NVIDIA driver, PowerShell 7, Git, uv and FFmpeg ready. Blender 5.2 is optional for the studio renders.</p>
 <p>Choose a fresh install folder and a fast model library. The full download is 118.5 GB before reuse, plus space for Python, caches and renders. Review the <a href="{CODE}scripts/models.json">model sources</a> and their terms first. The installer pins ComfyUI v0.50.0 and checks file hashes.</p>
@@ -126,7 +131,7 @@ def setup():
 {snippet(SETUP)}
 <p>After a full install, check all 24 files and required nodes. The CLI starts a private server on port 8199 on demand. Partial installs will report the omitted models.</p>
 {snippet('& $python atelier.py doctor')}
-<div class="resources"><a href="{CODE}scripts/setup.ps1">Installer source {EXT}</a><a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv {EXT}</a><a href="{REPO}#agent-use">Agent setup {EXT}</a></div></div></details>
+<div class="resources"><a href="{CODE}scripts/setup.ps1">Installer source {EXT}</a><a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv {EXT}</a><a href="{REPO}#agent-integration">Agent setup {EXT}</a></div></div></details>
 </section>"""
 
 
@@ -235,9 +240,7 @@ def build():
         else:
             raise RuntimeError('Build the realtime player with npm run build:realtime')
         guide = Path('agents/local-atelier/SKILL.md').read_text(encoding='utf8')
-        portable = guide.replace(r"'G:\Atelier\bin\atelier.cmd'", r'"$env:ATELIER_HOME\bin\atelier.cmd"')
-        portable = portable.replace('Run PowerShell with', 'Set ATELIER_HOME to the local installation folder. Run PowerShell with')
-        (stage/'local-atelier.md').write_text(portable,encoding='utf8',newline='\n')
+        (stage/'local-atelier.md').write_text(guide,encoding='utf8',newline='\n')
         shutil.copyfile('docs/production-research.md',stage/'production-research.md')
         (stage/'workflows').mkdir()
         for graph in Path('workflows').glob('*.json'):

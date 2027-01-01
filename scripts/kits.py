@@ -67,7 +67,7 @@ To change the original music, edit the {d['key']} entry in CUES in score.py.
 
 The JSON graphs use ComfyUI API format. Review the code and graphs before
 running. The model files are separate. See the setup and model list at
-https://github.com/mcbradd/local-atelier and use a running local server.
+https://github.com/mcbradd/local-atelier-tools and use a running local server.
 Local Atelier uses port 8199. Add --port 8188 for the usual ComfyUI port.
 
     python render_shot.py 2 --dry-run
