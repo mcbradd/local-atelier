@@ -68,6 +68,10 @@ Use `atelier.py` with a task from this table. Every neural workflow has a corres
 
 For queued neural jobs, `--queue` returns an ID. For a blocking run, the last stdout line is JSON with elapsed seconds and output paths. Inputs, run records and outputs stay under the installation root. Sampling, GPU kernels and checkpoint revisions can change the result for a fixed seed. [Production notes](docs/production.md) explain what was measured.
 
+## GPU memory between jobs
+
+The workstation launcher starts a hidden listener with the server. It waits for five seconds of idle time, checks the latest terminal job and verifies that both queues are empty before requesting model unload and cache cleanup. Queue related prompts together to reuse warm models. A later job may pay the model load cost again. The listener exits with the server. Check `idle-release.log` in the installation directory for requests. The manual `free` command remains available.
+
 ## Agent use
 
 Run `./scripts/register.ps1` to opt in to workstation-wide discovery. This creates the launcher under `bin`, installs the [local-atelier skill](agents/local-atelier/SKILL.md) in existing Codex, Claude and Gemini profiles, and appends a marked paragraph to their instruction files once. The launcher calls the original checkout, so keep it in place. The setup script alone leaves agent profiles untouched.
@@ -85,6 +89,7 @@ For seek testing, serve a public-only staging tree with HTTP byte ranges. The ba
 Use Python 3.10+ from the repository root. The static generator assembles the portfolio and downloads in `dist/`. For Chrome tests install Node 24 and run `npm ci`. The optional `npm run build` refreshes the Salt Circuit viewer and waveforms with FFmpeg. The checked-in viewer is ready to serve.
 
 ```powershell
+python -m unittest scripts.test_idle_release
 python scripts/check.py
 python scripts/test_kits.py
 python -m http.server 4175 --bind 127.0.0.1 --directory dist
