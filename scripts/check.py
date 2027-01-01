@@ -28,9 +28,10 @@ def verify():
     assert 'git clone '+tools+'.git' in (public/'index.html').read_text(encoding='utf8')
     pages={}
     for page in public.rglob('*.html'):
-        assert tools in page.read_text(encoding='utf8'),page
         html=Page()
         html.feed(page.read_text(encoding='utf8'))
+        assert tools in html.refs,page
+        assert not any('local-atelier-tools-tools' in ref for ref in html.refs),page
         pages[page.resolve()]=html
     assert len(pages)==7 and (public/'lab/index.html').resolve() in pages
     results=json.loads((public/'lab/results.json').read_text())
