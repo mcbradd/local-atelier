@@ -30,7 +30,21 @@ def verify():
         html=Page()
         html.feed(page.read_text(encoding='utf8'))
         pages[page.resolve()]=html
-    assert len(pages)==6
+    assert len(pages)==7 and (public/'lab/index.html').resolve() in pages
+    results=json.loads((public/'lab/results.json').read_text())
+    for slug in FILMS:
+        assert results[slug]['27']==[80,160]
+        for i in (1,2,3):
+            for size in (1024,1536,"Atelier"):
+                assert (public/'lab'/f'{slug}{i}-{size}.png').read_bytes().startswith(b'\x89PNG')
+    for base in ('robot0','robot1'):
+        for suffix in ('','-1024','-1536','-Atelier'):
+            assert (public/'lab'/f'{base}{suffix}.png').is_file()
+    assert (public/'lab/target.png').is_file()
+    for clip in ('first','second'):
+        assert (public/'lab'/f'{clip}.mp4').read_bytes()[4:8]==b'ftyp'
+    for name in ('box4','box6','rig','timing','pilot'):
+        assert json.loads((public/'lab'/f'{name}.json').read_text())
     for page,html in pages.items():
         for ref in html.refs:
             url=urlparse(ref)

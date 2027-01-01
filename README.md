@@ -84,6 +84,10 @@ Use `changes` to catch an unexpected graph change, `review` for paired short tak
 
 For seek testing, serve a public-only staging tree with HTTP byte ranges. The basic Python server below can return 200 instead of 206 and limit seeks to the beginning. Confirm the browser's seekable interval in the player report. The static portfolio suites below can still run on the basic server.
 
+## Tool trials
+
+[Compare the workstation results](https://mcbradd.github.io/local-atelier/lab/). The lab loads saved test measurements and renders the comparisons locally in the browser. It needs no model downloads. The [robot test](https://mcbradd.github.io/local-atelier/lab/#benchmark) compares foregrounds to a known alpha pass. The frame checks in the browser suite use FFmpeg on the published inputs.
+
 ## Rebuild and publish
 
 Use Python 3.10+ from the repository root. The static generator assembles the portfolio and downloads in `dist/`. For Chrome tests install Node 24 and run `npm ci`. The optional `npm run build` refreshes the Salt Circuit viewer and waveforms with FFmpeg. The checked-in viewer is ready to serve.
@@ -95,11 +99,12 @@ python scripts/test_kits.py
 python -m http.server 4175 --bind 127.0.0.1 --directory dist
 ```
 
-In another terminal, run both browser suites. The kit tests require FFmpeg and ffprobe.
+In another terminal, run all three browser suites. The kit tests require FFmpeg and ffprobe.
 
 ```powershell
 node scripts/test-portfolio.mjs http://127.0.0.1:4175/
+node scripts/test-lab.mjs http://127.0.0.1:4175/lab/
 node scripts/test.mjs http://127.0.0.1:4175/salt-circuit/
 ```
 
-Pushing main runs the [Pages workflow](.github/workflows/pages.yml), checks the generated project and publishes `dist/` with a revision marker. Verify the release with `python scripts/verify_live.py` and repeat both browser tests against the Pages URLs. The site is static. All generation commands run on the visitor’s machine.
+Pushing main runs the [Pages workflow](.github/workflows/pages.yml), checks the generated project and publishes `dist/` with a revision marker. Verify the release with `python scripts/verify_live.py` and repeat all three browser tests against the Pages URLs. The site is static. All generation commands run on the visitor’s machine.

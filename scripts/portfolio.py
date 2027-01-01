@@ -101,7 +101,7 @@ def tools():
 <div><h3>{title}</h3><small>{method}</small><p>{guide}</p>{snippet(terminal)}
 <div class="resources">{doc}</div>{install}</div></article>""")
     return f"""<section class="block" id="workflows">
-<div class="heading"><h2>Workflow library</h2><p>Choose a technique. Run its PowerShell example from the cloned project after <a href="#setup">setup</a>. Each image shows a related production result.</p></div>
+<div class="heading"><h2>Workflow library</h2><p><a href="lab/">Compare tool results</a> or choose a technique. Run its PowerShell example from the cloned project after <a href="#setup">setup</a>. Each image shows a related production result.</p></div>
 <div class="chooser" data-picker>{''.join(buttons)}</div>{''.join(panels)}
 <div class="key"><p>ComfyUI graphs use the API format. The film kits include ready-to-run examples. In the library templates, replace prompt placeholders and input filenames before submitting.</p>
 <a href="{REPO}/tree/main/workflows">All workflow templates {EXT}</a></div></section>"""
@@ -218,6 +218,12 @@ def build():
     with tempfile.TemporaryDirectory(dir='.') as temp:
         stage=Path(temp)
         shutil.copytree('site',stage/SALT)
+        lab=stage/'lab'
+        lab.mkdir()
+        for path in Path('portfolio/lab').iterdir():
+            if path.is_symlink() or not path.is_file() or path.suffix not in {'.css','.js','.json','.png','.html','.mp4'}:
+                raise ValueError(f'Unexpected comparison file {path}')
+            shutil.copyfile(path,lab/path.name)
         realtime=Path('portfolio/realtime')
         if (realtime/'player.js').is_file():
             for path in realtime.rglob('*'):

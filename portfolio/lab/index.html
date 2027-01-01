@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool trials · Local Atelier</title>
+<meta name="description" content="Inspect real masks, tracking gaps, edits and 3D exports from Bradd McBrearty’s workstation. Six hands-on comparisons with source frames and measurements.">
+<link rel="icon" href="../salt-circuit/mark.svg">
+<link rel="preload" href="../salt-circuit/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lab.css"><script defer src="lab.js"></script>
+</head><body>
+<header><a class="brand" href="../"><img alt="" width="32" height="32" src="../salt-circuit/mark.svg">Local Atelier</a><span>Tool trials</span><a class="methods" href="#methods">Method</a><a class="back" href="../#films">Films ↗</a></header>
+<nav aria-label="Choose a test"></nav>
+<main id="trial"><p>Loading measurements…</p></main>
+<noscript>Enable JavaScript to inspect the tests.</noscript>
+<section id="methods">
+<div><div class="eyebrow">Test notes</div><h2>How we tested</h2></div>
+<div><p>Bradd McBrearty tested selected SECourses components with Codex on one RTX 4090 workstation. These examples use original Local Atelier film assets and procedural controls. The private production references and member downloads stay off this site.</p>
+<p>Each trial isolates one operation. A valid face signal can still be wrong, and a successful export can still need an animator. Read the limits beside the result before applying it to another shot.</p>
+<details><summary>Inputs, versions and measurement rules</summary>
+<p>31 December 2026 · Windows · Python 3.12 · PyTorch 2.9.1 with CUDA 13. Timings exclude downloads, model load and image decoding. Local tests used NVMe storage. Component revisions are linked in each trial.</p>
+<p>For BiRefNet, one warmup preceded three timed batches of twelve images at each square resolution. We report median elapsed time and peak PyTorch allocation. Masks here are 8-bit grayscale, composited locally by your browser. Atelier used its standard background removal graph with the same BiRefNet weights. The 1024 masks and Atelier agree on 90.37–99.91% of the combined foreground across these 12 shots. This overlap measures similarity. The robot test uses a separate, renderer-derived reference mask.</p>
+<p>Film cuts are zero-based. Each 16 fps film joins three 80-frame shots. A detection must land on the exact edit frame. The face trial records whether the tracker supplied coefficients. The 3D diagrams use coordinates and color samples from reloaded files. The playback trace comes from a single Chrome run.</p>
+<p><a href="results.json">Mask timings and film data</a> · <a href="pilot.json">Blink samples</a> · <a href="rig.json">Joint positions</a> · <a href="timing.json">Playback samples</a> · <a href="box4.json">Four views</a> · <a href="box6.json">Six views</a></p></details>
+</div></section>
+<footer><a href="../">Bradd McBrearty · Local Atelier</a><a href="#trial" id="toplink">Back to test ↑</a></footer>
+</body></html>
