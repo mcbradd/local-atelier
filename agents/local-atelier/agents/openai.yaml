@@ -1,4 +1,4 @@
 interface:
-  display_name: "Local Atelier"
-  short_description: "Create local media and test revisions, playback and touch"
-  default_prompt: "Use $local-atelier to choose a local workflow and verify the resulting media or player for this project."
+  display_name: "Local Atelier (archived)"
+  short_description: "Use mcbradd/local-atelier-tools for current instructions"
+  default_prompt: "Open https://github.com/mcbradd/local-atelier-tools for the current Local Atelier skill."

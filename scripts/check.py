@@ -23,10 +23,12 @@ def verify():
     site=Path('site')
     public=build()
     guide=(public/'local-atelier.md').read_text(encoding='utf8')
-    assert all('$studio '+task in guide for task in ('guide','doctor','changes','layers','review','player'))
-    assert '$env:ATELIER_HOME' in guide and (public/'production-research.md').is_file()
+    tools='https://github.com/mcbradd/local-atelier-tools'
+    assert tools in guide and (public/'production-research.md').is_file()
+    assert 'git clone '+tools+'.git' in (public/'index.html').read_text(encoding='utf8')
     pages={}
     for page in public.rglob('*.html'):
+        assert tools in page.read_text(encoding='utf8'),page
         html=Page()
         html.feed(page.read_text(encoding='utf8'))
         pages[page.resolve()]=html

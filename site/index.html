@@ -12,6 +12,7 @@
 <script type="module" src="../realtime/launch.js"></script>
 </head>
 <body>
+<aside style="text-align:center;background:#18212a;color:white;padding:8px;font:15px/1.5 sans-serif">Film archive · <a style="color:white;text-decoration:underline" href="https://github.com/mcbradd/local-atelier-tools-tools">Local Atelier development moved to local-atelier-tools ↗</a></aside>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 21 12 7 20Z" fill="currentColor"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor"/></symbol>
@@ -52,7 +53,7 @@
 <p id="mat-copy">A recessed seam collects dirt. Worn edges expose a dark primer and the more reflective metal beneath. Move the light to catch the change in roughness.</p>
 <div class="switch" id="coatings"><button data-mat="enamel" aria-pressed="true">Enamel</button><button data-mat="salt" aria-pressed="false">Salt crust</button></div>
 <label for="light">Light angle <output id="angle">35°</output></label><input type="range" id="light" min="-85" max="85" value="35">
-<a class="link" href="https://github.com/mcbradd/local-atelier/blob/main/scripts/material.py">View the 2K map generator <svg><use href="#arrow"/></svg></a></div>
+<a class="link" href="https://github.com/mcbradd/local-atelier-tools/blob/main/scripts/material.py">View the 2K map generator <svg><use href="#arrow"/></svg></a></div>
 <div><div class="sphere"><img src="media/enamel-rig.webp" alt="Enamel material on a test sphere" fetchpriority="low" id="mat-poster"><div id="material"></div></div><div id="maps"></div></div>
 </section>
 <section class="effects split">
@@ -67,7 +68,7 @@
 <section id="about" class="split"><div><h2>Bradd McBrearty</h2></div>
 <div><p>I build tools and visual worlds for games. This collection explores how a single workstation can carry an idea from a concept frame into motion, geometry and sound.</p>
 <p>Created with Codex assistance for pipeline development, generation and presentation. The repository includes reusable workflows and production scripts.</p>
-<a class="link" href="https://github.com/mcbradd/local-atelier">Explore the pipeline <svg><use href="#arrow"/></svg></a></div></section>
+<a class="link" href="https://github.com/mcbradd/local-atelier-tools">Explore the pipeline <svg><use href="#arrow"/></svg></a></div></section>
 </main>
 <footer><a href="mailto:bradd.mcbrearty@gmail.com">bradd.mcbrearty@gmail.com <svg><use href="#arrow"/></svg></a><a href="#top">Back to top</a></footer>
 <dialog id="screen" aria-labelledby="piece-title"><div class="bar"><h2 id="piece-title"></h2><button id="close" aria-label="Close" autofocus><svg><use href="#close-icon"/></svg></button></div><div id="player"></div><div class="caption"><p id="notes" aria-live="polite"></p><div class="actions"><button id="alternate" class="link" hidden></button><a id="recipe" class="link">View workflow <svg><use href="#arrow"/></svg></a></div></div></dialog>

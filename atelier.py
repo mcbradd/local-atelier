@@ -245,4 +245,5 @@ def main():
     record.write_text(json.dumps(g,indent=2))
     print('Private recipe',record)
     submit(g,not a.queue)
-if __name__=='__main__':main()
+if __name__=="__main__":
+    sys.exit("Local Atelier development moved. Use atelier.py from https://github.com/mcbradd/local-atelier-tools.")
