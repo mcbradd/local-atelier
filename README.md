@@ -86,7 +86,7 @@ For seek testing, serve a public-only staging tree with HTTP byte ranges. The ba
 
 ## Tool trials
 
-[Compare the workstation results](https://mcbradd.github.io/local-atelier/lab/). The lab loads saved test measurements and renders the comparisons locally in the browser. It needs no model downloads. The [robot test](https://mcbradd.github.io/local-atelier/lab/#benchmark) compares foregrounds to a known alpha pass. The frame checks in the browser suite use FFmpeg on the published inputs.
+[Compare the workstation results](https://mcbradd.github.io/local-atelier/lab/). The lab loads saved test measurements and renders the comparisons locally in the browser. It needs no model downloads. The [robot test](https://mcbradd.github.io/local-atelier/lab/#benchmark) compares six single-subject renders to matching alpha passes. To regenerate the inputs and RGBA references from the survey model, run `node scripts/render-mask-control.cjs .local/controls`. The published masks are saved inference outputs. The frame checks in the browser suite use FFmpeg on the published inputs.
 
 ## Rebuild and publish
 

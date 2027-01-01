@@ -40,13 +40,26 @@ try{
    await p.locator('#split').press('ArrowRight')
    assert.equal(await p.locator('#split').inputValue(),'49')
    if(width<=390){const r=await p.locator('.stage').boundingBox();await p.touchscreen.tap(r.x+r.width*.7,r.y+r.height*.5);assert(+await p.locator('#split').inputValue()>60)}
+   const scores=[
+    ['99.28%','99.29%','98.56%','98.60%','99.26%','99.30%'],
+    ['99.11%','99.09%','98.51%','98.41%','99.12%','99.10%'],
+    ['99.15%','99.19%','98.87%','98.77%','99.15%','99.20%']
+   ]
    await p.waitForSelector('#benchmark td.active')
-   assert.equal(await p.locator('#benchmark td.active').innerText(),'90.14%')
+   for(let j=0;j<3;j++){
+    await p.locator('#angle button').nth(j).click()
+    await p.waitForSelector('#benchmark td.active')
+    assert.deepEqual(await p.locator('#benchmark td').allTextContents(),scores[j])
+   }
    await click('#bg button:first-child')
-   assert.equal(await p.locator('#benchmark td.active').innerText(),'99.30%')
+   assert.equal(await p.locator('#benchmark td.active').innerText(),'99.15%')
    await click('#pass button:last-child')
-   assert.equal(await p.locator('#benchmark td.active').innerText(),'99.29%')
+   await click('#display button:last-child')
+   assert.match(await p.locator('#errorCount').innerText(),/1,107 extra pixels and 9 missed/)
+   await click('#detail')
+   assert.equal(await p.locator('#detail').innerText(),'Full frame')
    await click('#display button:nth-child(2)')
+   await click('#detail')
    await click('#mode button:last-child')
    for(let j=0;j<12;j++){
     await p.locator('#shots button').nth(j).click()

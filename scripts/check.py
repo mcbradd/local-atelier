@@ -37,10 +37,11 @@ def verify():
         for i in (1,2,3):
             for size in (1024,1536,"Atelier"):
                 assert (public/'lab'/f'{slug}{i}-{size}.png').read_bytes().startswith(b'\x89PNG')
-    for base in ('robot0','robot1'):
+    for base in (f'robot{i}' for i in range(6)):
         for suffix in ('','-1024','-1536','-Atelier'):
             assert (public/'lab'/f'{base}{suffix}.png').is_file()
-    assert (public/'lab/target.png').is_file()
+    for name in ('target','target1','target2'):
+        assert (public/'lab'/f'{name}.png').is_file()
     for clip in ('first','second'):
         assert (public/'lab'/f'{clip}.mp4').read_bytes()[4:8]==b'ftyp'
     for name in ('box4','box6','rig','timing','pilot'):

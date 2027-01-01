@@ -12,7 +12,7 @@ const json=name=>fetch(name+'.json').then(r=>{if(!r.ok)throw Error(name);return 
 let data,pilot,rig,box4,box6,timing,idx=0
 const repo='https://github.com/FurkanGozukara/'
 const items=[
- ['Cutout Studio','Drag the divider across the frog’s toes, then switch to the rainy shot. BiRefNet keeps a piece of the fern with the courier.','0.74 s','1024 · 12 images','1.39 s','1536 · 12 images','Where it works','At 1024 the courier keeps the strawberry stem and the model peaks at 1.63 GiB. Select Difference, then Atelier to compare the two tools.','Where it slips','The 1536 pass took nearly twice as long and peaked at 3.08 GiB. See how the background changes accuracy in the <a href="#benchmark">robot test ↓</a>.','BiRefNet','10ff26378046978699497bafed06bfc2214b6ec1'],
+ ['Cutout Studio','Drag the divider across the frog’s toes, then switch to the rainy shot. BiRefNet keeps a piece of the fern with the courier.','0.74 s','1024 · 12 images','1.39 s','1536 · 12 images','Where it works','At 1024 the courier keeps the strawberry stem and the model peaks at 1.63 GiB. Select Difference, then Atelier to compare the two tools.','Where it slips','The 1536 pass took nearly twice as long and peaked at 3.08 GiB. Inspect the edge errors in the <a href="#benchmark">robot test ↓</a>.','BiRefNet','10ff26378046978699497bafed06bfc2214b6ec1'],
  ['Face tracking','Watch the pilot’s eyelids, then try the woodcut. A tracker can report a face even when there’s no person in the shot.','75 / 81','Pilot frames tracked','7 / 240','Woodcut detections','A useful cue','Both blink channels peak at frame 25 in the side view. Use that signal to find the moment for an animator to inspect.','A false positive','The crane landscape triggers seven detections, including frame 117. Verify the signal against the frame before using it to drive a face rig.','BiRefNet','10ff26378046978699497bafed06bfc2214b6ec1'],
  ['Scene cuts','Each film has two known edits. Change the threshold and see which cuts Video Captioner Pro finds, misses or adds.','8 / 8','Edits at threshold 27','0','Extra cuts at 27','Reliable on hard cuts','At T 27, the default threshold, the content detector landed on frames 80 and 160 in all four films. It can save time indexing finished shots.','Sensitive to fades','At 18 it calls two fade-outs edits. At 38 it misses the second cut in Still Water. This measures scene splitting only. Caption quality remains untested.','SECourses_Video_Captioner_Pro','1c590e099ea325219ecaa511603ec8158e1efd02'],
  ['Texture coverage','Four horizontal cameras leave two surfaces unseen. Turn the box and compare the same TRELLIS 2 projection with two extra views.','8 / 12','Centers with 4 views','12 / 12','Centers with 6 views','More views help','The overhead and underside inputs filled all four gray samples. Each triangle here uses the color measured at its center after GLB export.','Protect the mesh','Default projection grew the width from 0.800 to 0.854 and flipped the vertical UV axis. Transferring a vertically flipped color map back to the original mesh preserved all 12 center colors in a separate revision test.','Trellis_2_3D_Generator','ed01d05c10a037136b06c8a8e35c49a3394254e0'],
@@ -264,55 +264,93 @@ Promise.all(['results','pilot','rig','box4','box6','timing'].map(json)).then(val
 function benchmark(){
  const section=document.createElement('section')
  section.id='benchmark'
- section.innerHTML=`<div><div class="eyebrow">Accuracy check</div><h2>Same robot.<br>Different background.</h2>
- <p>We rendered the <a href="../salt-circuit/">Salt Circuit</a> robot twice with a fixed camera. The renderer’s transparent pass gives us the exact silhouette. How much of it can each tool recover?</p>
- <table><caption>Foreground overlap with the render</caption><thead><tr><th scope="col">Pass</th><th scope="col">Plain</th><th scope="col">Forest</th></tr></thead><tbody></tbody></table>
- <p class="note">At a 50% opacity cutoff, we divide shared foreground pixels by the total area marked by either mask. A higher percentage means closer agreement. One object cannot predict performance on hair or motion blur.</p></div>
- <div><div class="row"><div id="bg" class="seg"></div><div class="seg" id="pass"></div></div>
- <canvas width="960" height="640" aria-label="Survey robot segmentation errors"></canvas>
- <div id="display" class="seg"></div><p class="note" id="errorCount" aria-live="polite"></p></div>`
+ section.innerHTML=`<div><div class="eyebrow">Single-subject test</div><h2>Check the edges</h2>
+ <p>The <a href="../salt-circuit/">survey robot</a> is the only object in frame. Each pair uses the same camera, focus, lighting and pose. Only the gray backdrop changes. The reference comes from the same 3D render with the background turned off.</p>
+ <table><caption>Silhouette overlap · <span id="viewName"></span></caption><thead><tr><th scope="col">Pass</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody></tbody></table>
+ <h3>Use 1024 for this prop</h3>
+ <p>Across six renders, 1024 and Atelier both averaged 99.19% overlap. At 1536 the average fell to 98.62%. Inspect the claw at 4×. The larger pass picks up a rim of background.</p>
+ <details><summary>How close are the soft edges?</summary>
+ <p>For the table, we count pixels at least 50% opaque and divide shared foreground by combined foreground. That hides differences in partially transparent edges.</p>
+ <p>We also summed the absolute opacity differences across each 960 × 640 image. A pixel off by 0.5 contributes half a pixel of error. The averages were 872 pixels for 1024, 1,212 for Atelier and 1,516 for 1536. Lower is better.</p>
+ <p>These three angles test one hard surface on two neutral backgrounds. They cannot establish performance on hair, motion blur or overlapping subjects.</p></details></div>
+ <div><div class="row"><div id="angle" role="group" aria-label="Robot rotation" class="seg"></div><div id="bg" role="group" aria-label="Backdrop" class="seg"></div></div>
+ <canvas width="960" height="640" aria-label="Survey robot with a dark backdrop"></canvas>
+ <div class="row"><div id="pass" role="group" aria-label="Extraction method" class="seg"></div><button id="detail" aria-pressed="false">Claw at 4×</button></div>
+ <div id="display" role="group" aria-label="Inspect mask" class="seg"></div>
+ <p class="note" id="errorCount" aria-live="polite"></p></div>`
  main.after(section)
- let bg=1,pass=0,mode=2
- const methods=['1024','1536','Atelier']
- const canvas=section.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
- const images={}
- const pixels=im=>{ctx.drawImage(im,0,0);return ctx.getImageData(0,0,960,640)}
- const results=[]
+ let angle=1,bg=1,pass=0,mode=0,zoom=false,serial=0,results=[]
+ const methods=['1024','1536','Atelier'],modes=['Source','Reference','Extracted','Errors']
+ const canvas=section.querySelector('canvas'),ctx=canvas.getContext('2d')
+ const buffer=document.createElement('canvas')
+ buffer.width=960;buffer.height=640
+ const work=buffer.getContext('2d',{willReadFrequently:true})
+ async function read(key){
+  const im=new Image()
+  im.src=key+'.png'
+  await im.decode()
+  work.drawImage(im,0,0)
+  return work.getImageData(0,0,960,640)
+ }
  function draw(){
   if(!results.length)return
   const current=results[pass][bg]
-  ctx.putImageData([current.image,current.cutout,current.diff][mode],0,0)
+  const {image,ref,mask}=current
+  const show=work.createImageData(960,640)
+  for(let k=0;k<show.data.length;k+=4){
+   const a=ref[k]>127,b=mask[k]>127
+   const gray=image[k]*.25+image[k+1]*.65+image[k+2]*.1
+   const opacity=(mode===1?ref[k]:mask[k])/255
+   for(let j=0;j<3;j++){
+    show.data[k+j]=mode===0?image[k+j]:mode===3?
+     (a===b?gray*(a ? .98 : .42):a?[35,183,255][j]:[255,84,10][j]):
+     image[k+j]*opacity+[188,215,203][j]*(1-opacity)
+   }
+   show.data[k+3]=255
+  }
+  work.putImageData(show,0,0)
+  ctx.imageSmoothingEnabled=false
+  const [x,y]=[[612,274],[601,342],[120,264]][angle]
+  if(zoom)ctx.drawImage(buffer,x,y,240,160,0,0,960,640)
+  else ctx.drawImage(buffer,0,0)
+  canvas.setAttribute('aria-label',angle*90+' degree rotation, '+(bg?'dark':'light')+' background, '+methods[pass]+', '+modes[mode]+(zoom?', claw enlarged four times':''))
   section.querySelectorAll('td').forEach((cell,i)=>cell.classList.toggle('active',i===pass*2+bg))
-  section.querySelector('#errorCount').innerHTML='<b>'+current.score+' overlap.</b> Orange marks '+current.extra.toLocaleString('en-US')+' extra pixels. Blue marks '+current.lost.toLocaleString('en-US')+' missed pixels. '+(mode===2?'':'Choose Errors to see both.')
+  section.querySelector('#errorCount').innerHTML='<b>'+current.score+' overlap · '+Math.round(current.soft).toLocaleString('en-US')+' pixels of opacity error.</b> '+(mode===3?'Orange marks extra background. Blue marks lost foreground. ':'')+'Full frame totals are '+current.extra.toLocaleString('en-US')+' extra pixels and '+current.lost.toLocaleString('en-US')+' missed pixels.'
  }
- group('bg',['Plain','Forest'],1,i=>{bg=i;draw()})
- group('pass',methods,0,i=>{pass=i;draw()})
- group('display',['Source','Extracted','Errors'],2,i=>{mode=i;draw()})
- Promise.all(['target','robot0','robot1',...methods.flatMap(m=>['robot0-'+m,'robot1-'+m])].map(async key=>{
-  const img=new Image();img.src=key+'.png';await img.decode();images[key]=img
- })).then(()=>{
-  if(!section.isConnected)return
-  const gold=pixels(images.target).data
-  for(const method of methods){
-   const row=[0,1].map(i=>{
-    const key='robot'+i,image=pixels(images[key]),cutout=pixels(images[key]),diff=pixels(images[key]),mask=pixels(images[key+'-'+method]).data
-    let lost=0,extra=0,overlap=0
-    for(let k=0;k<gold.length;k+=4){
-     const a=gold[k]>127,b=mask[k]>127
+ async function load(index){
+  const version=++serial
+  results=[]
+  canvas.style.opacity='.35'
+  section.querySelector('tbody').replaceChildren()
+  section.querySelector('#viewName').textContent=index*90+'°'
+  section.querySelector('#errorCount').textContent='Loading the matched pair…'
+  const keys=['robot'+(2*index),'robot'+(2*index+1)]
+  const [ref,...inputs]=await Promise.all(['target'+(index||''),...keys,...methods.flatMap(m=>keys.map(k=>k+'-'+m))].map(read))
+  if(!section.isConnected||serial!==version)return
+  angle=index
+  methods.forEach((method,j)=>{
+   const row=keys.map((key,i)=>{
+    const image=inputs[i].data,mask=inputs[2+2*j+i].data
+    let lost=0,extra=0,overlap=0,soft=0
+    for(let k=0;k<mask.length;k+=4){
+     const a=ref.data[k]>127,b=mask[k]>127
+     soft+=Math.abs(ref.data[k]-mask[k])
      if(a&&b)overlap++
      if(a&&!b)lost++
      if(!a&&b)extra++
-     const luma=(image.data[k]*.25+image.data[k+1]*.65+image.data[k+2]*.1)
-     for(let j=0;j<3;j++){
-      cutout.data[k+j]=image.data[k+j]*mask[k]/255+[188,215,203][j]*(1-mask[k]/255)
-      diff.data[k+j]=a===b?luma*(a ? .98 : .42):a?[39,180,255][j]:[255,84,10][j]
-     }
     }
-    return {image,cutout,diff,extra,lost,score:(100*overlap/(overlap+lost+extra)).toFixed(2)+'%'}
+    return {image,ref:ref.data,mask,extra,lost,soft:soft/255,score:(100*overlap/(overlap+lost+extra)).toFixed(2)+'%'}
    })
    results.push(row)
    section.querySelector('tbody').insertAdjacentHTML('beforeend','<tr><th scope="row">'+method+'</th><td>'+row[0].score+'</td><td>'+row[1].score+'</td></tr>')
-  }
+  })
+  canvas.style.opacity='1'
   draw()
- })
+ }
+ group('angle',['0°','90°','180°'],1,load)
+ group('bg',['Light','Dark'],1,i=>{bg=i;draw()})
+ group('pass',methods,0,i=>{pass=i;if(mode<2)$('#display button:nth-child(3)').click();else draw()})
+ group('display',modes,0,i=>{mode=i;draw()})
+ $('#detail').onclick=e=>{zoom=!zoom;e.currentTarget.setAttribute('aria-pressed',zoom);e.currentTarget.textContent=zoom?'Full frame':'Claw at 4×';draw()}
+ load(angle)
 }
